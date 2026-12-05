@@ -1,0 +1,91 @@
+{
+  "slug": "bilensoy-80-yonca",
+  "category": "toxumlar",
+  "order": 2,
+  "featured": false,
+  "visible": true,
+  "price": "",
+  "image": "/assets/img/bilensoy-80.jpg",
+  "name": {
+    "az": "Bilensoy 80 yonca toxumu",
+    "en": "Bilensoy 80 alfalfa seed",
+    "ru": "Семена люцерны Bilensoy 80"
+  },
+  "description": {
+    "az": "“Bilensoy 80” yonca toxumu ilə bol məhsul əldə edin! Mutlu Tohum istehsalı, 5 illik sortdur.\n\nMəhsulunuz bol olsun!",
+    "en": "Get a rich harvest with “Bilensoy 80” alfalfa seed! Produced by Mutlu Tohum, a 5-year variety.",
+    "ru": "Богатый урожай с семенами люцерны «Bilensoy 80»! Производство Mutlu Tohum, сорт на 5 лет."
+  },
+  "features": {
+    "az": "İldə 4-5 dəfə məhsul verir.\nBir salxımda 7-10 paxla olur, onlardan 4-7-si toxuma çevrilir.\nSoyuğa, quraqlığa, xəstəliklərə və yatmaya qarşı davamlıdır.\nBitki boyu 85 – 90 cm.\nQışa, quraqlığa və qalmağa davamlıdır.\nXəstəliklərə qarşı dayanıqlılığı yüksək.\nƏkin dərinliyi 0,5 – 1 cm.",
+    "en": "Yields 4–5 harvests a year.\nEach cluster carries 7–10 pods, 4–7 of which develop into seed.\nResistant to cold, drought, disease and lodging.\nPlant height 85–90 cm.\nWithstands winter and drought.\nHigh disease resistance.\nSowing depth 0.5–1 cm.",
+    "ru": "Даёт 4–5 укосов в год.\nВ одной кисти 7–10 бобов, из них 4–7 образуют семена.\nУстойчива к холоду, засухе, болезням и полеганию.\nВысота растения 85–90 см.\nУстойчива к зиме и засухе.\nВысокая устойчивость к болезням.\nГлубина посева 0,5–1 см."
+  },
+  "package": {
+    "az": "10 kq kisə",
+    "en": "10 kg bag",
+    "ru": "Мешок 10 кг"
+  },
+  "specs": [
+    {
+      "label": {
+        "az": "Məhsul sayı",
+        "en": "Harvests per year",
+        "ru": "Укосов в год"
+      },
+      "value": {
+        "az": "İldə 4–5 dəfə",
+        "en": "4–5 per year",
+        "ru": "4–5 в год"
+      }
+    },
+    {
+      "label": {
+        "az": "Bitki boyu",
+        "en": "Plant height",
+        "ru": "Высота растения"
+      },
+      "value": {
+        "az": "85–90 sm",
+        "en": "85–90 cm",
+        "ru": "85–90 см"
+      }
+    },
+    {
+      "label": {
+        "az": "Əkin dərinliyi",
+        "en": "Sowing depth",
+        "ru": "Глубина посева"
+      },
+      "value": {
+        "az": "0,5–1 sm",
+        "en": "0.5–1 cm",
+        "ru": "0,5–1 см"
+      }
+    },
+    {
+      "label": {
+        "az": "Sortun ömrü",
+        "en": "Stand life",
+        "ru": "Срок использования"
+      },
+      "value": {
+        "az": "5 il",
+        "en": "5 years",
+        "ru": "5 лет"
+      }
+    },
+    {
+      "label": {
+        "az": "İstehsalçı",
+        "en": "Manufacturer",
+        "ru": "Производитель"
+      },
+      "value": {
+        "az": "Mutlu Tohum",
+        "en": "Mutlu Tohum",
+        "ru": "Mutlu Tohum"
+      }
+    }
+  ]
+}
