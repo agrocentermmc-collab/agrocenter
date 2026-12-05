@@ -34,3 +34,9 @@ Kompüterdə yoxlamaq üçün: `python3 build.py`, sonra `_site/` qovluğunda `p
 Sayt **Netlify**-da yerləşir. Netlify bu reponun `main` budağını izləyir: hər dəyişiklikdən sonra `python3 build.py` işə salınır və `_site/` qovluğu agrocenter.az-da yayımlanır (ayarlar `netlify.toml` faylındadır). Əlavə heç nə etmək lazım deyil.
 
 Domenin DNS-i Netlify-dadır (ad serverləri `dns1–dns4.p09.nsone.net`). online.az panelində ad serverlərini dəyişməyin.
+
+## AI Aqronom (saytdakı çat)
+
+- Çatın server hissəsi: `netlify/functions/aqronom.mjs` (model: Claude Haiku 5.5). Məhsul kataloqu `build.py` tərəfindən hər build-də `netlify/functions/aqronom-catalog.mjs` faylına yazılır, yəni yeni məhsul əlavə edəndə AI onu avtomatik bilir.
+- API açarı kodda yoxdur: Netlify → Project configuration → Environment variables → `ANTHROPIC_API_KEY`.
+- Xərc nəzarəti: console.anthropic.com-da aylıq xərc limiti qoyun. Saytda bir IP-dən saatda 20 sual limiti var.

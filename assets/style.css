@@ -256,3 +256,38 @@ p { margin: 0 0 1em; }
 @media (max-width: 640px) {
   .vals { grid-template-columns: 1fr; }
 }
+
+/* AI Aqronom çatı */
+.ai-btn { position: fixed; right: calc(1.1rem + 58px + .6rem); bottom: 1.1rem; height: 58px; z-index: 91; display: inline-flex; align-items: center; gap: .5rem; padding: 0 1.2rem 0 1rem; border: 0; border-radius: 999px; background: var(--field); color: var(--white); font: 600 1rem var(--body); cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.ai-btn .ic { width: 24px; height: 24px; color: var(--wheat); }
+.ai-btn:hover { background: #24481f; }
+.ai-open .ai-btn, .ai-open .fab { display: none; }
+.ai-panel { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 120; width: min(400px, calc(100vw - 2.2rem)); height: min(620px, calc(100vh - 2.2rem)); display: flex; flex-direction: column; background: var(--white); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 24px 60px rgba(20,41,18,.28); overflow: hidden; }
+.ai-panel[hidden] { display: none; }
+.ai-head { display: flex; align-items: center; gap: .7rem; padding: .9rem 1rem; background: var(--field); color: var(--white); }
+.ai-head h2 { color: var(--white); font-size: 1rem; margin: 0; }
+.ai-head p { margin: 0; font-size: .82rem; color: rgba(255,255,255,.75); }
+.ai-head > div { flex: 1; min-width: 0; }
+.ai-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--wheat); color: var(--field); display: grid; place-items: center; flex: none; }
+.ai-avatar .ic { width: 22px; height: 22px; }
+.ai-icon-btn { background: transparent; border: 0; color: var(--white); width: 36px; height: 36px; border-radius: 8px; cursor: pointer; font-size: 1.25rem; display: grid; place-items: center; flex: none; }
+.ai-icon-btn:hover { background: rgba(255,255,255,.12); }
+.ai-icon-btn .ic { width: 20px; height: 20px; }
+.ai-log { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; background: var(--sage); }
+.ai-msg { max-width: 88%; padding: .65rem .85rem; border-radius: 14px; font-size: .95rem; line-height: 1.5; overflow-wrap: anywhere; }
+.ai-assistant { align-self: flex-start; background: var(--white); border: 1px solid var(--line); border-bottom-left-radius: 4px; color: var(--ink); }
+.ai-user { align-self: flex-end; background: var(--leaf); color: var(--white); border-bottom-right-radius: 4px; }
+.ai-user a { color: var(--white); }
+.ai-wait { color: var(--muted); font-style: italic; }
+.ai-error { border-color: #e7c2b5; background: #fbf1ec; }
+.ai-form { display: flex; gap: .5rem; align-items: flex-end; padding: .7rem; border-top: 1px solid var(--line); background: var(--white); }
+.ai-form textarea { flex: 1; resize: none; font: inherit; font-size: .95rem; padding: .6rem .75rem; border: 1.5px solid var(--line); border-radius: 10px; max-height: 120px; color: var(--ink); }
+.ai-form textarea:focus { outline: none; border-color: var(--leaf); box-shadow: 0 0 0 3px rgba(47,122,35,.18); }
+.ai-send { width: 44px; height: 44px; flex: none; border: 0; border-radius: 10px; background: var(--leaf); color: var(--white); display: grid; place-items: center; cursor: pointer; }
+.ai-send:disabled { opacity: .5; cursor: default; }
+.ai-send .ic { width: 20px; height: 20px; }
+.ai-note { margin: 0; padding: 0 .9rem .7rem; font-size: .75rem; color: var(--muted); background: var(--white); }
+@media (max-width: 640px) {
+  .ai-btn { height: 52px; bottom: 1.1rem; right: calc(1.1rem + 58px + .5rem); padding: 0 1rem 0 .85rem; font-size: .95rem; }
+  .ai-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
+}

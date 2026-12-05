@@ -3,6 +3,10 @@
   command = "python3 build.py"
   publish = "_site"
 
+# AI Aqronom funksiyası (API açarı: Netlify → Environment variables → ANTHROPIC_API_KEY)
+[functions]
+  directory = "netlify/functions"
+
 # Təhlükəsizlik başlıqları — bütün səhifələr üçün
 [[headers]]
   for = "/*"

@@ -93,6 +93,29 @@ T = {
         "ru": "О ценах и наличии узнавайте по телефону или в WhatsApp.",
     },
     "skip": {"az": "Məzmuna keç", "en": "Skip to content", "ru": "К содержимому"},
+    "ai_btn": {"az": "AI Aqronom", "en": "AI Agronomist", "ru": "AI Агроном"},
+    "ai_title": {"az": "AI Aqronom", "en": "AI Agronomist", "ru": "AI Агроном"},
+    "ai_sub": {"az": "Bitki, torpaq və gübrə sualları", "en": "Questions about crops, soil and fertilizers", "ru": "Вопросы о растениях, почве и удобрениях"},
+    "ai_hello": {"az": "Salam! Mən Agro Center-in AI aqronomuyam. Bitkiniz, torpağınız, gübrələmə və ya xəstəliklərlə bağlı sualınızı yazın. Məsələn: «Pomidorun yarpaqları saralır, nə edim?»",
+                 "en": "Hi! I’m Agro Center’s AI agronomist. Ask me about your crops, soil, fertilizing or plant diseases. For example: “My tomato leaves are turning yellow, what should I do?”",
+                 "ru": "Здравствуйте! Я AI-агроном Agro Center. Задайте вопрос о растениях, почве, удобрениях или болезнях. Например: «Желтеют листья томатов, что делать?»"},
+    "ai_placeholder": {"az": "Sualınızı yazın…", "en": "Type your question…", "ru": "Напишите вопрос…"},
+    "ai_send": {"az": "Göndər", "en": "Send", "ru": "Отправить"},
+    "ai_close": {"az": "Bağla", "en": "Close", "ru": "Закрыть"},
+    "ai_new": {"az": "Yeni söhbət", "en": "New chat", "ru": "Новый чат"},
+    "ai_note": {"az": "AI cavabları məsləhət xarakterlidir. Preparatların dozası üçün etiketə baxın və ya bizə zəng edin.",
+                "en": "AI answers are advice only. For product doses, follow the label or call us.",
+                "ru": "Ответы AI носят рекомендательный характер. Дозировку смотрите на этикетке или уточняйте по телефону."},
+    "ai_thinking": {"az": "Düşünür…", "en": "Thinking…", "ru": "Думает…"},
+    "ai_err": {"az": "Bağlantı alınmadı. Bir az sonra yenidən yazın və ya bizə zəng edin.",
+               "en": "Couldn’t connect. Please try again shortly or call us.",
+               "ru": "Не удалось подключиться. Попробуйте позже или позвоните нам."},
+    "ai_limit": {"az": "Çox sual göndərdiniz. Bir az sonra yenidən yazın və ya ətraflı məsləhət üçün bizə zəng edin.",
+                 "en": "You’ve sent a lot of questions. Please wait a bit or call us for detailed advice.",
+                 "ru": "Слишком много вопросов подряд. Подождите немного или позвоните нам для подробной консультации."},
+    "ai_off": {"az": "AI aqronom hazırda aktiv deyil. Sualınızı WhatsApp-a yazın.",
+               "en": "The AI agronomist isn’t available right now. Please message us on WhatsApp.",
+               "ru": "AI-агроном сейчас недоступен. Напишите нам в WhatsApp."},
 }
 
 ICONS = {
@@ -100,6 +123,9 @@ ICONS = {
     "sprout": '<path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7z"/><path d="M7 21h10"/>',
     "shield": '<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M12 16c0-3 1-5 4-6-3 0-4 2-4 6zM12 16c0-2-1-3-3-4"/>',
     "phone": '<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+    "sprout2": '<path d="M12 21v-8"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 11c0-4 3-7 7-7 0 4-3 7-7 7z"/>',
+    "send": '<path d="M4 12l16-8-6 16-2-7z"/><path d="M12 13l8-9"/>',
+    "x": '<path d="M6 6l12 12M18 6L6 18"/>',
     "chat": '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>',
     "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     "pin": '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -320,7 +346,56 @@ def footer(lang):
   </div>
   <div class="wrap ftr-base">© {date.today().year} {e(S.get("company", "Agro Center"))}. {T["rights"][lang]}</div>
 </footer>
-<a class="fab" href="{wa_link(T["wa_hello"][lang])}" aria-label="{T["write_wa"][lang]}">{icon("chat")}</a>'''
+<a class="fab" href="{wa_link(T["wa_hello"][lang])}" aria-label="{T["write_wa"][lang]}">{icon("chat")}</a>
+{ai_widget(lang)}'''
+
+
+def ai_widget(lang):
+    i18n = {k: T[k][lang] for k in ("ai_hello", "ai_thinking", "ai_err", "ai_limit", "ai_off")}
+    i18n["wa"] = wa_link(T["wa_hello"][lang])
+    i18n["lang"] = lang
+    return f'''<button class="ai-btn" type="button" aria-controls="ai-panel" aria-expanded="false">{icon("sprout2")}<span>{T["ai_btn"][lang]}</span></button>
+<section class="ai-panel" id="ai-panel" role="dialog" aria-label="{T["ai_title"][lang]}" hidden data-i18n="{e(json.dumps(i18n, ensure_ascii=False))}">
+  <header class="ai-head">
+    <span class="ai-avatar">{icon("sprout2")}</span>
+    <div><h2>{T["ai_title"][lang]}</h2><p>{T["ai_sub"][lang]}</p></div>
+    <button class="ai-icon-btn ai-new" type="button" title="{T["ai_new"][lang]}" aria-label="{T["ai_new"][lang]}">↺</button>
+    <button class="ai-icon-btn ai-close" type="button" aria-label="{T["ai_close"][lang]}">{icon("x")}</button>
+  </header>
+  <div class="ai-log" aria-live="polite"></div>
+  <form class="ai-form">
+    <textarea name="q" rows="1" maxlength="1500" placeholder="{T["ai_placeholder"][lang]}" aria-label="{T["ai_placeholder"][lang]}" required></textarea>
+    <button class="ai-send" type="submit" aria-label="{T["ai_send"][lang]}">{icon("send")}</button>
+  </form>
+  <p class="ai-note">{T["ai_note"][lang]}</p>
+</section>'''
+
+
+def write_ai_catalog():
+    """AI aqronom üçün məhsul kataloqunu Netlify funksiyasının yanına yazır (hər build-də yenilənir)."""
+    lines = []
+    for p in PRODUCTS:
+        cat = CAT_BY.get(p.get("category"), {})
+        parts = [f"- {tx(p['name'], 'az')} [{tx(cat.get('name'), 'az')}]", f"link: {url('products', 'az', p['slug'])}"]
+        desc = re.sub(r"\s+", " ", tx(p.get("description"), "az")).strip()
+        if desc:
+            parts.append(desc[:400])
+        specs = "; ".join(f"{tx(sp['label'], 'az')}: {tx(sp['value'], 'az')}" for sp in p.get("specs", []))
+        if specs:
+            parts.append("Xüsusiyyətlər: " + specs)
+        feats = [f.strip(" -•✅\t") for f in tx(p.get("features"), "az").splitlines() if f.strip(" -•✅\t")]
+        if feats:
+            parts.append("Faydaları: " + "; ".join(feats[:8]))
+        if tx(p.get("package"), "az"):
+            parts.append("Qablaşdırma: " + tx(p["package"], "az"))
+        lines.append(" | ".join(parts))
+    catalog = "\n".join(lines)
+    contact = {"phone": fmt_phone(PHONE), "email": S.get("email") or ""}
+    out = ROOT / "netlify" / "functions" / "aqronom-catalog.mjs"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("// Bu fayl build.py tərəfindən avtomatik yaradılır. Əl ilə dəyişməyin.\n"
+                   f"export const CATALOG = {json.dumps(catalog, ensure_ascii=False)};\n"
+                   f"export const CONTACT = {json.dumps(contact, ensure_ascii=False)};\n", encoding="utf-8")
 
 
 def org_jsonld():
@@ -640,6 +715,7 @@ def main():
             write(u, build_product(lang, p))
             urls.append((u, git_date(str(p["_file"].relative_to(ROOT)))))
     write("/404.html", build_404())
+    write_ai_catalog()
     # köhnə saytın linkləri yeni səhifələrə yönəlsin
     old = {"index.html": "/", "mehsullar.html": "/mehsullar/", "haqqimizda.html": "/haqqimizda/", "elaqe.html": "/elaqe/",
            "admin.html": "/", "en/index.html": None, "en/products.html": "/en/products/", "en/about.html": "/en/about/",
