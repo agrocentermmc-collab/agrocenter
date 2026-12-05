@@ -31,6 +31,7 @@ SLUGS = {
     "products": {"az": "mehsullar", "en": "products", "ru": "produkty"},
     "about": {"az": "haqqimizda", "en": "about", "ru": "o-nas"},
     "contact": {"az": "elaqe", "en": "contact", "ru": "kontakt"},
+    "privacy": {"az": "mexfilik", "en": "privacy", "ru": "konfidencialnost"},
 }
 
 T = {
@@ -93,6 +94,9 @@ T = {
         "ru": "О ценах и наличии узнавайте по телефону или в WhatsApp.",
     },
     "skip": {"az": "Məzmuna keç", "en": "Skip to content", "ru": "К содержимому"},
+    "privacy": {"az": "Məxfilik", "en": "Privacy", "ru": "Конфиденциальность"},
+    "privacy_title": {"az": "Məxfilik siyasəti", "en": "Privacy policy", "ru": "Политика конфиденциальности"},
+    "privacy_more": {"az": "Ətraflı", "en": "Details", "ru": "Подробнее"},
     "welcome": {"az": "Saytımıza xoş gəldiniz", "en": "Welcome to our website", "ru": "Добро пожаловать на наш сайт"},
     "ai_btn": {"az": "AI Aqronom", "en": "AI Agronomist", "ru": "AI Агроном"},
     "ai_title": {"az": "AI Aqronom", "en": "AI Agronomist", "ru": "AI Агроном"},
@@ -104,9 +108,9 @@ T = {
     "ai_send": {"az": "Göndər", "en": "Send", "ru": "Отправить"},
     "ai_close": {"az": "Bağla", "en": "Close", "ru": "Закрыть"},
     "ai_new": {"az": "Yeni söhbət", "en": "New chat", "ru": "Новый чат"},
-    "ai_note": {"az": "AI cavabları məsləhət xarakterlidir. Preparatların dozası üçün etiketə baxın və ya bizə zəng edin.",
-                "en": "AI answers are advice only. For product doses, follow the label or call us.",
-                "ru": "Ответы AI носят рекомендательный характер. Дозировку смотрите на этикетке или уточняйте по телефону."},
+    "ai_note": {"az": "AI cavabları məsləhət xarakterlidir. Preparatların dozası üçün etiketə baxın və ya bizə zəng edin. Şəxsi məlumat (ad, nömrə) yazmayın.",
+                "en": "AI answers are advice only. For product doses, follow the label or call us. Please don’t share personal details.",
+                "ru": "Ответы AI носят рекомендательный характер. Дозировку смотрите на этикетке или уточняйте по телефону. Не указывайте личные данные."},
     "ai_thinking": {"az": "Düşünür…", "en": "Thinking…", "ru": "Думает…"},
     "ai_err": {"az": "Bağlantı alınmadı. Bir az sonra yenidən yazın və ya bizə zəng edin.",
                "en": "Couldn’t connect. Please try again shortly or call us.",
@@ -345,7 +349,7 @@ def footer(lang):
     <div><h2>{T["contact"][lang]}</h2><ul>{"".join(contact)}</ul></div>
     {social_html}
   </div>
-  <div class="wrap ftr-base">© {date.today().year} {e(S.get("company", "Agro Center"))}. {T["rights"][lang]}</div>
+  <div class="wrap ftr-base">© {date.today().year} {e(S.get("company", "Agro Center"))}. {T["rights"][lang]} <a href="{url("privacy", lang)}">{T["privacy_title"][lang]}</a></div>
 </footer>
 <a class="fab" href="{wa_link(T["wa_hello"][lang])}" aria-label="{T["write_wa"][lang]}">{icon("chat")}</a>
 {ai_widget(lang)}'''
@@ -368,7 +372,7 @@ def ai_widget(lang):
     <textarea name="q" rows="1" maxlength="1500" placeholder="{T["ai_placeholder"][lang]}" aria-label="{T["ai_placeholder"][lang]}" required></textarea>
     <button class="ai-send" type="submit" aria-label="{T["ai_send"][lang]}">{icon("send")}</button>
   </form>
-  <p class="ai-note">{T["ai_note"][lang]}</p>
+  <p class="ai-note">{T["ai_note"][lang]} <a href="{url("privacy", lang)}">{T["privacy_title"][lang]}</a></p>
 </section>'''
 
 
@@ -377,7 +381,7 @@ def write_ai_catalog():
     lines = []
     for p in PRODUCTS:
         cat = CAT_BY.get(p.get("category"), {})
-        parts = [f"- {tx(p['name'], 'az')} [{tx(cat.get('name'), 'az')}]", f"link: {url('products', 'az', p['slug'])}"]
+        parts = [f"- {tx(p['name'], 'az')} [{tx(cat.get('name'), 'az')}]", f"slug: {p['slug']}"]
         desc = re.sub(r"\s+", " ", tx(p.get("description"), "az")).strip()
         if desc:
             parts.append(desc[:400])
@@ -443,7 +447,7 @@ def page(lang, active, title, desc, body, alts, extra_head="", og_image=None, og
 {extra_head}
 </head>
 <body>
-<div class="splash" aria-hidden="true"><div class="splash-card"><img src="{asset("/assets/img/logo.png")}" alt="" width="200" height="200"><p>{T["welcome"][lang]}</p></div></div>
+<div class="splash" aria-hidden="true"><div class="splash-card">{img_tag("/assets/img/logo.png", "", "200px", lazy=False)}<p>{T["welcome"][lang]}</p></div></div>
 {header(lang, active, alts)}
 <main id="main">
 {body}
@@ -651,6 +655,44 @@ def build_about(lang):
     return page(lang, "about", tx(A["title"], lang), (tx(A["lead"], lang) + " " + tagline).strip(), body, alts_for("about"))
 
 
+PRIVACY = {
+    "az": [
+        ("Ümumi", "Bu səhifə agrocenter.az saytında hansı məlumatların necə istifadə olunduğunu izah edir. Sayt Agro Center MMC-yə məxsusdur."),
+        ("Reklam və izləmə yoxdur", "Sayt reklam göstərmir, ziyarətçiləri izləyən cookie-lərdən və analitika skriptlərindən istifadə etmir."),
+        ("Telefon, WhatsApp və e-poçt", "Bizə zəng etdikdə, WhatsApp və ya e-poçtla yazdıqda göndərdiyiniz məlumatlardan yalnız sorğunuza cavab vermək və sifarişi rəsmiləşdirmək üçün istifadə edirik. Əlaqə forması məlumatı bizim serverə yox, birbaşa sizin WhatsApp tətbiqinizə ötürür."),
+        ("AI Aqronom", "AI Aqronoma yazdığınız suallar cavab hazırlamaq üçün süni intellekt xidmətinə (Anthropic, Claude) göndərilir. Söhbət tarixçəsi yalnız sizin brauzerinizdə, səhifə açıq olduğu müddətdə saxlanılır. Zəhmət olmasa, çatda ad, telefon nömrəsi və digər şəxsi məlumatları yazmayın. AI cavabları məsləhət xarakterlidir; preparatların dozası üçün etiketə əməl edin və ya bizimlə əlaqə saxlayın."),
+        ("Hava məlumatı", "AI Aqronom hava proqnozunu göstərmək üçün yazdığınız yerin (rayon və ya şəhər) adını hava xidmətinə (OpenWeather) göndərir. Dəqiq ünvanınız və ya cihazınızın yeri istifadə olunmur."),
+        ("Sorğularınız", "Məlumatlarınızla bağlı sualınız və ya silinməsi barədə istəyiniz varsa, bizə yazın: {email}, telefon {phone}."),
+    ],
+    "en": [
+        ("Overview", "This page explains what information agrocenter.az uses and how. The website belongs to Agro Center MMC."),
+        ("No ads or tracking", "The website shows no ads and does not use tracking cookies or analytics scripts."),
+        ("Phone, WhatsApp and email", "When you call us or write via WhatsApp or email, we use the information you send only to answer your request and process your order. The contact form does not send data to our server; it opens your own WhatsApp app with the message ready."),
+        ("AI Agronomist", "Questions you type into the AI Agronomist are sent to an artificial intelligence service (Anthropic, Claude) to generate an answer. The chat history is kept only in your browser while the page is open. Please do not enter your name, phone number or other personal details in the chat. AI answers are advice only; for product doses, follow the label or contact us."),
+        ("Weather information", "To show a weather forecast, the AI Agronomist sends the place name you mention (district or town) to a weather service (OpenWeather). Your exact address or device location is not used."),
+        ("Your requests", "If you have a question about your data or want it deleted, contact us: {email}, phone {phone}."),
+    ],
+    "ru": [
+        ("Общие положения", "На этой странице объясняется, какие данные использует сайт agrocenter.az и как. Сайт принадлежит Agro Center MMC."),
+        ("Без рекламы и отслеживания", "Сайт не показывает рекламу и не использует отслеживающие cookie и аналитические скрипты."),
+        ("Телефон, WhatsApp и e-mail", "Когда вы звоните нам или пишете в WhatsApp или по e-mail, мы используем ваши данные только для ответа на запрос и оформления заказа. Контактная форма не отправляет данные на наш сервер, а открывает ваше приложение WhatsApp с готовым сообщением."),
+        ("AI Агроном", "Вопросы, которые вы пишете AI-агроному, отправляются в сервис искусственного интеллекта (Anthropic, Claude) для подготовки ответа. История чата хранится только в вашем браузере, пока открыта страница. Пожалуйста, не указывайте в чате имя, номер телефона и другие личные данные. Ответы AI носят рекомендательный характер; дозировку препаратов смотрите на этикетке или уточняйте у нас."),
+        ("Погода", "Чтобы показать прогноз погоды, AI-агроном отправляет указанное вами название места (район или город) в погодный сервис (OpenWeather). Ваш точный адрес и геолокация устройства не используются."),
+        ("Ваши запросы", "По вопросам о ваших данных или для их удаления пишите нам: {email}, телефон {phone}."),
+    ],
+}
+
+
+def build_privacy(lang):
+    items = "".join(f"<h2>{e(h)}</h2><p>{e(t.format(email=S.get('email') or '', phone=fmt_phone(PHONE)))}</p>"
+                    for h, t in PRIVACY[lang])
+    upd = {"az": "Son yenilənmə", "en": "Last updated", "ru": "Обновлено"}[lang]
+    d = git_date("build.py") or date.today().isoformat()
+    body = f'''<section class="phead"><div class="wrap"><h1>{T["privacy_title"][lang]}</h1><p class="lead">{upd}: {d}</p></div></section>
+<section class="sec"><div class="wrap prose privacy">{items}</div></section>'''
+    return page(lang, "privacy", T["privacy_title"][lang], PRIVACY[lang][0][1], body, alts_for("privacy"))
+
+
 def build_contact(lang):
     items = [f'<li>{icon("phone")}<div><h2>{T["phone"][lang]}</h2><a href="{TEL}">{e(fmt_phone(PHONE))}</a></div></li>',
              f'<li>{icon("chat")}<div><h2>WhatsApp</h2><a href="{wa_link(T["wa_hello"][lang])}">{e(fmt_phone(S.get("whatsapp") or PHONE))}</a></div></li>']
@@ -707,9 +749,9 @@ def main():
     shutil.copytree(ROOT / "assets", OUT / "assets")
     urls = []  # (link, son dəyişmə tarixi)
     src = {"home": ["content/home.json", "content/products"], "products": ["content/products", "content/categories.json"],
-           "about": ["content/about.json"], "contact": ["content/settings.json"]}
+           "about": ["content/about.json"], "contact": ["content/settings.json"], "privacy": ["build.py"]}
     for lang in LANGS:
-        for key, fn in [("home", build_home), ("products", build_products), ("about", build_about), ("contact", build_contact)]:
+        for key, fn in [("home", build_home), ("products", build_products), ("about", build_about), ("contact", build_contact), ("privacy", build_privacy)]:
             u = url(key, lang)
             write(u, fn(lang))
             urls.append((u, git_date(*src[key])))

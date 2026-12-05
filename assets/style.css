@@ -22,7 +22,7 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: var(--leaf); }
 a:hover { color: var(--leaf-dark); }
 :focus-visible { outline: 3px solid var(--wheat); outline-offset: 2px; border-radius: 4px; }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.15; color: var(--field); margin: 0 0 .5em; letter-spacing: -.01em; }
+h1, h2, h3 { overflow-wrap: break-word; hyphens: auto; font-family: var(--display); font-weight: 700; line-height: 1.15; color: var(--field); margin: 0 0 .5em; letter-spacing: -.01em; }
 h1 { font-size: clamp(1.9rem, 4.6vw, 3.4rem); }
 h2 { font-size: clamp(1.35rem, 2.6vw, 1.9rem); }
 h3 { font-size: 1.05rem; font-weight: 500; }
@@ -88,7 +88,7 @@ p { margin: 0 0 1em; }
 .sec--alt { background: var(--sage); }
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
 .sec-title { margin-bottom: 1.4rem; }
-.more { font-weight: 600; }
+.more { font-weight: 600; display: inline-block; padding: .55rem 0; }
 
 /* categories */
 .cats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
@@ -203,7 +203,7 @@ p { margin: 0 0 1em; }
   .nav a { padding: .7rem 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
   .nav a[aria-current] { border-bottom-color: var(--line); color: var(--leaf); }
   .hdr-call { justify-content: center; padding: .8rem; }
-  .hero-in, .pd-in, .contact { grid-template-columns: 1fr; }
+  .hero-in, .pd-in, .contact { grid-template-columns: minmax(0, 1fr); }
   .pd-v { position: static; max-width: 480px; }
   .tag { max-width: 340px; }
   .cats { grid-template-columns: 1fr; }
@@ -215,7 +215,7 @@ p { margin: 0 0 1em; }
   .points-list li, .points-list li + li { border-left: 0; padding: 1rem 0; }
   .points-list li + li { border-top: 1px solid var(--line); }
   .btns .btn { flex: 1 1 100%; justify-content: center; }
-  .grid { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; }
   .pc-body { padding: .75rem; }
   .pc h3 { font-size: .9rem; }
   .specs div { grid-template-columns: 1fr; gap: .1rem; }
@@ -232,13 +232,13 @@ p { margin: 0 0 1em; }
 
 /* haqqımızda */
 .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
-.stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .stats li { background: var(--white); border: 1px solid var(--line); border-top: 5px solid var(--leaf); border-radius: 4px var(--r) var(--r) var(--r); padding: 1.3rem 1.2rem; display: flex; flex-direction: column; gap: .2rem; }
 .stats li:nth-child(4n+2) { border-top-color: var(--wheat); }
 .stats li:nth-child(4n+3) { border-top-color: var(--clay); }
 .stats li:nth-child(4n+4) { border-top-color: var(--field); }
 .stat-num { font: 700 clamp(1.7rem, 3.4vw, 2.4rem)/1.1 var(--display); color: var(--field); }
-.stat-label { color: var(--muted); font-size: .95rem; }
+.stat-label { color: var(--muted); font-size: .95rem; overflow-wrap: anywhere; hyphens: auto; }
 .vals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
 .val { background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 1.5rem 1.3rem; }
 .val-ic { width: 2.2rem; height: 2.2rem; color: var(--leaf); margin-bottom: .8rem; }
@@ -250,7 +250,7 @@ p { margin: 0 0 1em; }
 .tm-ic { width: 48px; height: 48px; }
 .tm p { margin: 0; color: var(--muted); font-size: .95rem; }
 @media (max-width: 960px) {
-  .about { grid-template-columns: 1fr; }
+  .about { grid-template-columns: minmax(0, 1fr); }
   .vals { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
@@ -305,3 +305,10 @@ p { margin: 0 0 1em; }
   .splash-card { animation: none; }
   .splash-on .splash { animation: splash-out .01s linear 2.2s forwards; }
 }
+
+/* uzun sözlər kartlarda sətrə keçsin; məxfilik səhifəsi; footer linki */
+.pc h3, .pd-text h1 { overflow-wrap: anywhere; }
+.privacy h2 { font-size: 1.2rem; margin: 1.8rem 0 .5rem; }
+.privacy h2:first-child { margin-top: 0; }
+.ftr-base a { color: rgba(255,255,255,.75); text-decoration: underline; margin-left: .5rem; }
+.ai-note a { color: var(--muted); }
