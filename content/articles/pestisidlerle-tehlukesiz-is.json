@@ -1,0 +1,28 @@
+{
+  "slug": "pestisidlerle-tehlukesiz-is",
+  "date": "2026-12-06",
+  "visible": true,
+  "order": 3,
+  "icon": "shield",
+  "image": "",
+  "title": {
+    "az": "Pestisidlərlə təhlükəsiz iş: əsas qaydalar",
+    "en": "Working safely with pesticides: the essential rules",
+    "ru": "Безопасная работа с пестицидами: основные правила"
+  },
+  "summary": {
+    "az": "Bitki mühafizə vasitələri düzgün istifadə olunanda məhsulu qoruyur. Çiləmədən əvvəl, çiləmə zamanı və sonra nələrə diqqət etməli.",
+    "en": "Used correctly, crop protection products protect your harvest. What to watch before, during and after spraying.",
+    "ru": "При правильном применении средства защиты растений сохраняют урожай. На что обратить внимание до, во время и после обработки."
+  },
+  "body": {
+    "az": "Bitki mühafizə vasitələri düzgün istifadə olunanda məhsulu qoruyur, səhv istifadə olunanda isə insan, heyvan və ətraf mühit üçün təhlükəli ola bilər. Bu qaydalar hər çiləmədə lazımdır.\n\n## Çiləmədən əvvəl\n- Etiketi diqqətlə oxuyun: doza, hansı bitkilərə icazə verildiyi, gözləmə müddəti və təhlükəsizlik qaydaları orada yazılıb.\n- Dozanı etiketdən artıq etməyin. Artıq doza daha yaxşı nəticə vermir, əksinə bitkiyə ziyan verə və məhsulda qalıq yarada bilər.\n- Qoruyucu vasitələr geyinin: rezin əlcək, maska və ya respirator, göz qoruyucusu, uzunqol geyim.\n- Çiləyicinin sazlığını yoxlayın, sızma olmamalıdır.\n\n## Hava şəraiti\n- Küləkli havada çiləmə etməyin: dərman qonşu sahələrə, su mənbələrinə və yaşayış yerlərinə uça bilər.\n- Yağışdan əvvəl çiləməyin: dərman yuyulub gedir.\n- Ən yaxşı vaxt havanın sərin və sakit olduğu səhər tezdən və ya axşamüstüdür. Bu, arıları da qoruyur.\n\n## Çiləmə zamanı\n- Yemək yeməyin, su içməyin, siqaret çəkməyin.\n- Uşaqları və heyvanları sahədən uzaq saxlayın.\n\n## Çiləmədən sonra\n- Əllərinizi və üzünüzü sabunla yuyun, geyimi ayrıca yuyun.\n- Gözləmə müddəti bitməmiş məhsulu yığmayın.\n- Boş qabları 3 dəfə su ilə yaxalayın, yaxalama suyunu çiləyicinin çəninə tökün. Boş qabları başqa məqsədlə istifadə etməyin.\n\n## Saxlama\nPreparatları öz qablarında, uşaqların əli çatmayan, qıfıllı, quru və sərin yerdə, ərzaq və yemdən ayrı saxlayın.\n\n## Zəhərlənmə şübhəsi olanda\nÜrəkbulanma, baş gicəllənməsi, nəfəs darlığı kimi əlamətlər olarsa, dərhal təmiz havaya çıxın və təcili yardıma (103) zəng edin. Preparatın etiketini özünüzlə götürün.",
+    "en": "Used correctly, crop protection products protect the harvest; used wrongly, they can harm people, animals and the environment. Follow these rules every time you spray.\n\n## Before spraying\n- Read the label carefully: the dose, approved crops, pre-harvest interval and safety rules are all there.\n- Never exceed the label dose. A higher dose doesn’t work better; it can damage the crop and leave residues.\n- Wear protective equipment: rubber gloves, a mask or respirator, eye protection and long sleeves.\n- Check the sprayer for leaks.\n\n## Weather\n- Don’t spray in windy weather: drift can reach neighbouring fields, water sources and homes.\n- Don’t spray before rain: the product will be washed off.\n- The best time is early morning or evening, when it is cool and calm. This also protects bees.\n\n## While spraying\n- Don’t eat, drink or smoke.\n- Keep children and animals away from the field.\n\n## After spraying\n- Wash your hands and face with soap; wash work clothes separately.\n- Don’t harvest before the pre-harvest interval has passed.\n- Rinse empty containers three times and pour the rinse water into the sprayer tank. Never reuse empty containers for anything else.\n\n## Storage\nKeep products in their original containers, locked, out of children’s reach, in a dry, cool place away from food and feed.\n\n## If you suspect poisoning\nIf you feel nausea, dizziness or shortness of breath, move to fresh air immediately and call emergency services (103). Take the product label with you.",
+    "ru": "При правильном применении средства защиты растений сохраняют урожай, а при неправильном — опасны для людей, животных и окружающей среды. Соблюдайте эти правила при каждой обработке.\n\n## Перед обработкой\n- Внимательно прочитайте этикетку: там указаны доза, разрешённые культуры, срок ожидания и меры безопасности.\n- Не превышайте дозу, указанную на этикетке. Повышенная доза не работает лучше — она может повредить растения и оставить остатки в урожае.\n- Используйте средства защиты: резиновые перчатки, маску или респиратор, защитные очки, одежду с длинными рукавами.\n- Проверьте опрыскиватель на утечки.\n\n## Погода\n- Не опрыскивайте в ветреную погоду: препарат может попасть на соседние поля, водоёмы и жильё.\n- Не обрабатывайте перед дождём: препарат смоет.\n- Лучшее время — раннее утро или вечер, когда прохладно и безветренно. Это также бережёт пчёл.\n\n## Во время обработки\n- Не ешьте, не пейте и не курите.\n- Держите детей и животных вдали от поля.\n\n## После обработки\n- Вымойте руки и лицо с мылом, рабочую одежду стирайте отдельно.\n- Не убирайте урожай до окончания срока ожидания.\n- Пустую тару трижды промойте водой и вылейте промывную воду в бак опрыскивателя. Не используйте пустую тару для других целей.\n\n## Хранение\nХраните препараты в оригинальной таре, под замком, недоступно для детей, в сухом прохладном месте отдельно от продуктов и кормов.\n\n## При подозрении на отравление\nПри тошноте, головокружении или затруднённом дыхании немедленно выйдите на свежий воздух и вызовите скорую помощь (103). Возьмите с собой этикетку препарата."
+  },
+  "related": [
+    "captan-h",
+    "score-250-ec",
+    "bi-58-ec"
+  ]
+}

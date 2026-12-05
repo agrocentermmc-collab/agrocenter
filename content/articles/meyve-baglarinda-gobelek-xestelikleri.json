@@ -1,0 +1,27 @@
+{
+  "slug": "meyve-baglarinda-gobelek-xestelikleri",
+  "date": "2026-12-06",
+  "visible": true,
+  "order": 5,
+  "icon": "shield",
+  "image": "",
+  "title": {
+    "az": "Meyvə bağlarında göbələk xəstəliklərinə qarşı profilaktika",
+    "en": "Preventing fungal diseases in orchards",
+    "ru": "Профилактика грибковых болезней в садах"
+  },
+  "summary": {
+    "az": "Monilioz, qotur, unlu şeh: göbələk xəstəlikləri ilə mübarizədə əsas qayda müalicə yox, qarşısını almaqdır. Qış və yaz işləri.",
+    "en": "Monilinia, scab, powdery mildew: with fungal diseases the main rule is prevention, not cure. Winter and spring tasks.",
+    "ru": "Монилиоз, парша, мучнистая роса: в борьбе с грибковыми болезнями главное — профилактика, а не лечение. Работы зимой и весной."
+  },
+  "body": {
+    "az": "Göbələk xəstəlikləri (monilioz, qotur, unlu şeh, alternarioz və s.) meyvə bağlarında məhsulun böyük hissəsini məhv edə bilər. Onlarla mübarizədə əsas qayda müalicədən çox, qarşısını almaqdır.\n\n## Qış və erkən yaz işləri\n- Tökülmüş yarpaqları və ağacda qalmış qurumuş, mumiyalaşmış meyvələri yığıb sahədən çıxarın: göbələklər qışı onlarda keçirir.\n- Sanitar budama aparın: xəstə, quru və sınmış budaqları kəsin. Kəsik yerlərini bağ məlhəmi ilə örtün.\n- Ağacın tacını seyrəldin ki, işıq və hava içəri yaxşı keçsin. Rütubət azaldıqca göbələklər zəifləyir.\n\n## Profilaktik çiləmələr\n- Ən həssas dövrlər tumurcuqların açılması, çiçəkləmədən əvvəl və sonra, həmçinin yağışlı, rütubətli havadır.\n- Kontakt təsirli funqisidlər, məsələn **Captan'H**, bitkinin səthində qoruyucu təbəqə yaradır və yoluxmanın qarşısını alır. Yağış təbəqəni yuyduğu üçün çiləmə təkrarlanmalıdır.\n- Sistem təsirli funqisidlər, məsələn **Score 250 EC** (difenokonazol), bitkinin içinə keçir və artıq başlamış yoluxmanı da dayandıra bilir.\n- Eyni preparatı ard-arda çox istifadə etməyin. Fərqli təsir mexanizmli preparatları növbələşdirmək göbələklərdə davamlılığın yaranmasının qarşısını alır.\n\n## Diqqət\nDoza, çiləmə sayı və son çiləmə ilə məhsul yığımı arasındakı gözləmə müddəti hər preparatın etiketində göstərilib. Etiketə əməl edin və təhlükəsizlik qaydalarını unutmayın.\n\nBağınızda hansı xəstəlik olduğunu müəyyən edə bilmirsinizsə, yarpaq və ya meyvənin şəklini WhatsApp-a göndərin.",
+    "en": "Fungal diseases (monilinia, scab, powdery mildew, alternaria and others) can destroy a large part of an orchard’s crop. The main rule is to prevent them rather than treat them.\n\n## Winter and early spring\n- Collect fallen leaves and dried, mummified fruit left on trees and remove them from the orchard: fungi overwinter in them.\n- Do sanitary pruning: remove diseased, dead and broken branches, and seal cuts with pruning paste.\n- Thin the crown so light and air can get inside. Lower humidity weakens fungi.\n\n## Preventive spraying\n- The most vulnerable periods are bud break, before and after flowering, and wet, humid weather.\n- Contact fungicides such as **Captan’H** form a protective layer on the plant surface and prevent infection. Rain washes the layer off, so repeat the spray.\n- Systemic fungicides such as **Score 250 EC** (difenoconazole) move inside the plant and can also stop an infection that has already started.\n- Don’t use the same product too many times in a row. Rotating products with different modes of action prevents resistance.\n\n## Note\nThe dose, number of sprays and pre-harvest interval are given on each product’s label. Follow the label and the safety rules.\n\nNot sure which disease is in your orchard? Send a photo of the leaf or fruit on WhatsApp.",
+    "ru": "Грибковые болезни (монилиоз, парша, мучнистая роса, альтернариоз и др.) могут уничтожить значительную часть урожая сада. Главное правило — не лечить, а предупреждать.\n\n## Работы зимой и ранней весной\n- Соберите опавшие листья и засохшие, мумифицированные плоды на деревьях и вынесите их из сада: в них зимуют грибы.\n- Проведите санитарную обрезку: удалите больные, сухие и сломанные ветви, срезы замажьте садовым варом.\n- Прореживайте крону, чтобы внутрь хорошо проникали свет и воздух. При меньшей влажности грибы слабеют.\n\n## Профилактические обработки\n- Наиболее уязвимые периоды — распускание почек, до и после цветения, а также дождливая, влажная погода.\n- Контактные фунгициды, например **Captan’H**, создают защитный слой на поверхности растения и предотвращают заражение. Дождь смывает этот слой, поэтому обработку нужно повторять.\n- Системные фунгициды, например **Score 250 EC** (дифеноконазол), проникают внутрь растения и могут остановить уже начавшееся заражение.\n- Не применяйте один и тот же препарат много раз подряд. Чередование препаратов с разным механизмом действия предотвращает появление устойчивости.\n\n## Обратите внимание\nДоза, кратность обработок и срок ожидания до уборки указаны на этикетке каждого препарата. Соблюдайте этикетку и меры безопасности.\n\nНе можете определить болезнь в своём саду? Отправьте фото листа или плода в WhatsApp."
+  },
+  "related": [
+    "captan-h",
+    "score-250-ec"
+  ]
+}

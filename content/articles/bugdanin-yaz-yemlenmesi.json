@@ -1,0 +1,28 @@
+{
+  "slug": "bugdanin-yaz-yemlenmesi",
+  "date": "2026-12-06",
+  "visible": true,
+  "order": 1,
+  "icon": "sack",
+  "image": "",
+  "title": {
+    "az": "Payızlıq buğdanın yaz yemləməsi: nə vaxt və nə ilə?",
+    "en": "Spring top-dressing of winter wheat: when and with what?",
+    "ru": "Весенняя подкормка озимой пшеницы: когда и чем?"
+  },
+  "summary": {
+    "az": "Qışdan çıxan buğdanı azotla vaxtında yemləmək məhsuldarlığı birbaşa artırır. Əsas qaydalar və gübrə seçimi.",
+    "en": "Feeding wheat with nitrogen at the right time as it comes out of winter directly raises yield. Key rules and fertilizer choice.",
+    "ru": "Своевременная подкормка азотом после зимы напрямую повышает урожай пшеницы. Основные правила и выбор удобрения."
+  },
+  "body": {
+    "az": "Payızlıq buğda qışdan çıxanda torpaqda azot ehtiyatı adətən az olur: qış yağışları onun bir hissəsini yuyub aparır. Bu dövrdə verilən azot kollanmanı gücləndirir, sünbülün böyüklüyünə və dənin dolğunluğuna təsir edir.\n\n## Nə vaxt yemləmək lazımdır?\n- Birinci yemləmə: yazda vegetasiya bərpa olunanda, torpaq bir az quruyub texnika sahəyə girə biləndə.\n- İkinci yemləmə: boruya çıxma mərhələsinin əvvəlində.\n- Lazım olsa, sünbülləmə dövründə dənin keyfiyyəti üçün əlavə az miqdarda azot verilir.\n\nAzotu bir dəfəyə yox, 2–3 hissəyə bölüb vermək itkini azaldır və bitki onu daha yaxşı mənimsəyir.\n\n## Hansı gübrə?\n- **Ammonium nitrat** (34,4% azot) erkən yazda, soyuq torpaqda tez təsir edir, çünki tərkibindəki azotun bir hissəsini bitki dərhal mənimsəyir.\n- **Karbamid** (46,3% azot) daha qatıdır, kisə başına daha çox azot verir. Torpağın səthinə səpiləndə yağışdan və ya suvarmadan əvvəl verilməsi məsləhətdir, əks halda azotun bir hissəsi havaya uça bilər.\n\n## Normanı necə təyin etməli?\nNorma torpağın vəziyyətinə, sələf bitkiyə, payızda verilən gübrəyə və gözlənilən məhsula görə dəyişir. Ən dəqiq yol torpaq analizidir. Analiz yoxdursa, bizə sahənizin ölçüsünü, rayonu və payızda nə verdiyinizi deyin, birlikdə hesablayaq.\n\n## Diqqət edin\n- Donmuş və ya qarla örtülü torpağa gübrə səpməyin: gübrə yuyulub gedə bilər.\n- Səpini bərabər aparın, eyni yerə iki dəfə düşməsin.\n- Gübrələri quru, örtülü yerdə saxlayın.",
+    "en": "When winter wheat comes out of winter, soil nitrogen is usually low: winter rain washes part of it away. Nitrogen applied now strengthens tillering and affects ear size and grain fill.\n\n## When to feed\n- First application: in spring when growth resumes and the soil has dried enough for machinery to enter the field.\n- Second application: at the start of stem elongation.\n- If needed, a small extra dose at heading improves grain quality.\n\nSplitting nitrogen into 2–3 applications instead of one reduces losses and helps the plant use it better.\n\n## Which fertilizer?\n- **Ammonium nitrate** (34.4% N) acts quickly in early spring and cold soil, because the plant can take up part of its nitrogen straight away.\n- **Urea** (46.3% N) is more concentrated and gives more nitrogen per bag. When spread on the surface, apply it before rain or irrigation, otherwise part of the nitrogen can be lost to the air.\n\n## How to set the rate\nThe rate depends on soil condition, the previous crop, autumn fertilizing and expected yield. A soil test is the most accurate guide. If you don’t have one, tell us your field size, district and what you applied in autumn, and we’ll work it out together.\n\n## Keep in mind\n- Don’t spread fertilizer on frozen or snow-covered soil: it can be washed away.\n- Spread evenly and avoid double passes.\n- Store fertilizers in a dry, covered place.",
+    "ru": "Когда озимая пшеница выходит из зимы, азота в почве обычно мало: зимние осадки вымывают его часть. Азот, внесённый в этот период, усиливает кущение и влияет на размер колоса и налив зерна.\n\n## Когда подкармливать?\n- Первая подкормка: весной при возобновлении вегетации, когда почва подсохнет и техника сможет выйти в поле.\n- Вторая подкормка: в начале выхода в трубку.\n- При необходимости в фазе колошения вносят небольшую дополнительную дозу для качества зерна.\n\nДробное внесение азота в 2–3 приёма вместо одного снижает потери, и растение лучше его усваивает.\n\n## Какое удобрение?\n- **Аммиачная селитра** (34,4% азота) быстро действует ранней весной на холодной почве, так как часть её азота растение усваивает сразу.\n- **Карбамид** (46,3% азота) более концентрированный и даёт больше азота на мешок. При поверхностном внесении его лучше вносить перед дождём или поливом, иначе часть азота может улетучиться.\n\n## Как определить норму?\nНорма зависит от состояния почвы, предшественника, осенней подкормки и ожидаемого урожая. Самый точный способ — анализ почвы. Если анализа нет, сообщите нам площадь поля, район и что вносили осенью — рассчитаем вместе.\n\n## Обратите внимание\n- Не вносите удобрения на мёрзлую или покрытую снегом почву: их может смыть.\n- Вносите равномерно, без двойных проходов.\n- Храните удобрения в сухом, закрытом месте."
+  },
+  "related": [
+    "karbamid",
+    "ammonium-nitrat",
+    "nitroammofoska-16-16-16"
+  ]
+}

@@ -94,6 +94,135 @@ content:
               - { name: en, label: English, type: string }
               - { name: ru, label: Русский, type: string }
 
+  - name: articles
+    label: Aqro bilik (məqalələr)
+    type: collection
+    path: content/articles
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      primary: slug
+      sort: date
+    fields:
+      - name: slug
+        label: Linkdə görünən ad (yalnız kiçik latın hərfləri və defis, məs. yonca-ekini)
+        type: string
+        required: true
+      - name: date
+        label: Tarix
+        type: date
+      - name: visible
+        label: Saytda göstər
+        type: boolean
+        default: true
+      - name: order
+        label: Sıra (kiçik rəqəm əvvəl gəlir)
+        type: number
+      - name: icon
+        label: Şəkil yoxdursa ikon
+        type: select
+        options: { values: [sack, sprout, shield] }
+      - name: image
+        label: Şəkil (məcburi deyil)
+        type: image
+      - name: title
+        label: Başlıq
+        type: object
+        fields:
+          - { name: az, label: Azərbaycanca, type: string }
+          - { name: en, label: English, type: string }
+          - { name: ru, label: Русский, type: string }
+      - name: summary
+        label: Qısa təsvir (siyahıda görünür)
+        type: object
+        fields:
+          - { name: az, label: Azərbaycanca, type: text }
+          - { name: en, label: English, type: text }
+          - { name: ru, label: Русский, type: text }
+      - name: body
+        label: Mətn — abzaslar arasında boş sətir; "## " başlıq, "- " siyahı, **qalın**
+        type: object
+        fields:
+          - { name: az, label: Azərbaycanca, type: text }
+          - { name: en, label: English, type: text }
+          - { name: ru, label: Русский, type: text }
+      - name: related
+        label: Mövzu ilə bağlı məhsullar (məhsulun slug-ı, məs. karbamid)
+        type: string
+        list: true
+
+  - name: news
+    label: Xəbərlər
+    type: collection
+    path: content/news
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      primary: slug
+      sort: date
+    fields:
+      - name: slug
+        label: Linkdə görünən ad (yalnız kiçik latın hərfləri və defis, məs. yonca-ekini)
+        type: string
+        required: true
+      - name: date
+        label: Tarix
+        type: date
+      - name: visible
+        label: Saytda göstər
+        type: boolean
+        default: true
+      - name: image
+        label: Şəkil (məcburi deyil)
+        type: image
+      - name: title
+        label: Başlıq
+        type: object
+        fields:
+          - { name: az, label: Azərbaycanca, type: string }
+          - { name: en, label: English, type: string }
+          - { name: ru, label: Русский, type: string }
+      - name: summary
+        label: Qısa təsvir (siyahıda görünür)
+        type: object
+        fields:
+          - { name: az, label: Azərbaycanca, type: text }
+          - { name: en, label: English, type: text }
+          - { name: ru, label: Русский, type: text }
+      - name: body
+        label: Mətn — abzaslar arasında boş sətir; "## " başlıq, "- " siyahı, **qalın**
+        type: object
+        fields:
+          - { name: az, label: Azərbaycanca, type: text }
+          - { name: en, label: English, type: text }
+          - { name: ru, label: Русский, type: text }
+
+  - name: faq
+    label: Suallar (FAQ)
+    type: file
+    path: content/faq.json
+    format: json
+    fields:
+      - name: items
+        label: Suallar
+        type: object
+        list: true
+        fields:
+          - name: q
+            label: Sual
+            type: object
+            fields:
+              - { name: az, label: Azərbaycanca, type: string }
+              - { name: en, label: English, type: string }
+              - { name: ru, label: Русский, type: string }
+          - name: a
+            label: Cavab
+            type: object
+            fields:
+              - { name: az, label: Azərbaycanca, type: text }
+              - { name: en, label: English, type: text }
+              - { name: ru, label: Русский, type: text }
+
   - name: settings
     label: Əlaqə məlumatları
     type: file

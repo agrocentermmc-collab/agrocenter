@@ -32,6 +32,9 @@ SLUGS = {
     "about": {"az": "haqqimizda", "en": "about", "ru": "o-nas"},
     "contact": {"az": "elaqe", "en": "contact", "ru": "kontakt"},
     "privacy": {"az": "mexfilik", "en": "privacy", "ru": "konfidencialnost"},
+    "knowledge": {"az": "aqro-bilik", "en": "knowledge", "ru": "agro-znaniya"},
+    "news": {"az": "xeberler", "en": "news", "ru": "novosti"},
+    "faq": {"az": "suallar", "en": "faq", "ru": "voprosy"},
 }
 
 T = {
@@ -95,6 +98,19 @@ T = {
     },
     "skip": {"az": "Məzmuna keç", "en": "Skip to content", "ru": "К содержимому"},
     "privacy": {"az": "Məxfilik", "en": "Privacy", "ru": "Конфиденциальность"},
+    "knowledge": {"az": "Aqro bilik", "en": "Agro knowledge", "ru": "Агрознания"},
+    "news": {"az": "Xəbərlər", "en": "News", "ru": "Новости"},
+    "faq": {"az": "Suallar", "en": "FAQ", "ru": "Вопросы"},
+    "knowledge_lead": {"az": "Fermerlər üçün faydalı məqalələr: gübrələmə, əkin, bitki mühafizəsi.", "en": "Useful articles for farmers: fertilizing, sowing and crop protection.", "ru": "Полезные статьи для фермеров: удобрения, посев, защита растений."},
+    "news_lead": {"az": "Agro Center-in xəbərləri: yeni məhsullar, mövsüm təklifləri və elanlar.", "en": "Agro Center news: new products, seasonal offers and announcements.", "ru": "Новости Agro Center: новые продукты, сезонные предложения и объявления."},
+    "news_empty": {"az": "Tezliklə burada xəbərlər olacaq.", "en": "News is coming soon.", "ru": "Скоро здесь появятся новости."},
+    "faq_title": {"az": "Tez-tez verilən suallar", "en": "Frequently asked questions", "ru": "Частые вопросы"},
+    "faq_lead": {"az": "Cavabını tapmadığınız sual varsa, bizə zəng edin və ya AI Aqronomdan soruşun.", "en": "Didn’t find your answer? Call us or ask the AI Agronomist.", "ru": "Не нашли ответ? Позвоните нам или спросите AI-агронома."},
+    "read_more": {"az": "Oxu", "en": "Read", "ru": "Читать"},
+    "related_products": {"az": "Mövzu ilə bağlı məhsullar", "en": "Related products", "ru": "Продукты по теме"},
+    "more_articles": {"az": "Digər məqalələr", "en": "More articles", "ru": "Другие статьи"},
+    "all_articles": {"az": "Bütün məqalələr", "en": "All articles", "ru": "Все статьи"},
+    "all_news": {"az": "Bütün xəbərlər", "en": "All news", "ru": "Все новости"},
     "privacy_title": {"az": "Məxfilik siyasəti", "en": "Privacy policy", "ru": "Политика конфиденциальности"},
     "privacy_more": {"az": "Ətraflı", "en": "Details", "ru": "Подробнее"},
     "welcome": {"az": "Saytımıza xoş gəldiniz", "en": "Welcome to our website", "ru": "Добро пожаловать на наш сайт"},
@@ -165,6 +181,47 @@ def tx(d, lang):
 
 def paras(text):
     return "".join(f"<p>{e(p.strip())}</p>" for p in re.split(r"\n\s*\n", text or "") if p.strip())
+
+
+def _inline(t):
+    t = e(t)
+    t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+|/[^)\s]*)\)", r'<a href="\2">\1</a>', t)
+    return t
+
+
+def md(text):
+    """Sadə mətn formatı: '## başlıq', '- siyahı', '1. siyahı', **qalın**, [link](url); abzaslar boş sətirlə ayrılır."""
+    out = []
+    for block in re.split(r"\n\s*\n", (text or "").strip()):
+        lines = [l.rstrip() for l in block.strip().split("\n") if l.strip()]
+        if not lines:
+            continue
+        if lines[0].startswith("## "):
+            out.append(f"<h2>{_inline(lines[0][3:].strip())}</h2>")
+            lines = lines[1:]
+            if not lines:
+                continue
+        if all(re.match(r"^[-•]\s+", l) for l in lines):
+            out.append("<ul>" + "".join("<li>" + _inline(re.sub(r"^[-•]\s+", "", l)) + "</li>" for l in lines) + "</ul>")
+        elif all(re.match(r"^\d+[.)]\s+", l) for l in lines):
+            out.append("<ol>" + "".join("<li>" + _inline(re.sub(r"^\d+[.)]\s+", "", l)) + "</li>" for l in lines) + "</ol>")
+        else:
+            out.append("<p>" + "<br>".join(_inline(l) for l in lines) + "</p>")
+    return "".join(out)
+
+
+MONTHS = {"az": ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul", "avqust", "sentyabr", "oktyabr", "noyabr", "dekabr"],
+          "en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+          "ru": ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"]}
+
+
+def fmt_date(iso, lang):
+    m = re.match(r"(\d{4})-(\d{2})-(\d{2})", iso or "")
+    if not m:
+        return ""
+    y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    return f"{d} {MONTHS[lang][mo - 1]} {y}"
 
 
 def short(text, n=160):
@@ -286,6 +343,23 @@ for f in sorted((CONTENT / "products").glob("*.json")):
 PRODUCTS.sort(key=lambda p: ([c["slug"] for c in CATS].index(p.get("category")) if p.get("category") in CAT_BY else 99,
                              p.get("order", 99), tx(p["name"], "az")))
 
+def load_dir(name):
+    items = []
+    d = CONTENT / name
+    for f in sorted(d.glob("*.json")) if d.is_dir() else []:
+        x = json.loads(f.read_text(encoding="utf-8"))
+        x["_file"] = f
+        x["slug"] = re.sub(r"[^a-z0-9-]", "-", (x.get("slug") or f.stem).lower()).strip("-")
+        if x.get("visible", True) and tx(x.get("title"), "az"):
+            items.append(x)
+    return items
+
+
+ARTICLES = sorted(load_dir("articles"), key=lambda a: (a.get("order", 99), a.get("date", "")))
+NEWS = sorted(load_dir("news"), key=lambda n: n.get("date", ""), reverse=True)
+FAQ = [q for q in (load("faq.json").get("items", []) if (CONTENT / "faq.json").is_file() else []) if tx(q.get("q"), "az")]
+PRODUCT_BY = {p["slug"]: p for p in PRODUCTS}
+
 SITE = (S.get("site_url") or "https://agrocenter.az").rstrip("/")
 PHONE = S.get("phone", "")
 TEL = "tel:" + re.sub(r"[^\d+]", "", PHONE)
@@ -310,7 +384,7 @@ def product_visual(p, lang, cls="pv"):
 def header(lang, active, alts):
     nav = "".join(
         f'<a href="{url(k, lang)}"{" aria-current=page" if k == active else ""}>{T[k][lang]}</a>'
-        for k in ["home", "products", "about", "contact"])
+        for k in ["home", "products", "about", "knowledge", "news", "faq", "contact"])
     langs = "".join(
         f'<a href="{alts[l]}" hreflang="{l}" lang="{l}"{" aria-current=true" if l == lang else ""}>{LANG_NAMES[l]}</a>'
         for l in LANGS)
@@ -394,6 +468,12 @@ def write_ai_catalog():
         if tx(p.get("package"), "az"):
             parts.append("Qablaşdırma: " + tx(p["package"], "az"))
         lines.append(" | ".join(parts))
+    if ARTICLES:
+        lines.append("\nAQRO BİLİK MƏQALƏLƏRİ (saytda; mövzuya uyğun olanda linkini ver):")
+        lines += [f"- {tx(x['title'], 'az')} | slug: {x['slug']} | {tx(x.get('summary'), 'az')}" for x in ARTICLES]
+    if FAQ:
+        lines.append("\nTEZ-TEZ VERİLƏN SUALLAR (şirkətin rəsmi cavabları; bu mövzularda yalnız bunlara əsaslan):")
+        lines += [f"- S: {tx(q['q'], 'az')} C: {tx(q.get('a'), 'az')}" for q in FAQ]
     catalog = "\n".join(lines)
     contact = {"phone": fmt_phone(PHONE), "email": S.get("email") or ""}
     out = ROOT / "netlify" / "functions" / "aqronom-catalog.mjs"
@@ -693,6 +773,82 @@ def build_privacy(lang):
     return page(lang, "privacy", T["privacy_title"][lang], PRIVACY[lang][0][1], body, alts_for("privacy"))
 
 
+def post_visual(x, lang, cls="av"):
+    if x.get("image"):
+        return f'<div class="{cls}">{img_tag(x["image"], tx(x["title"], lang), "(max-width: 640px) 100vw, 380px", lazy=cls == "av")}</div>'
+    return f'<div class="{cls} {cls}--empty">{icon(x.get("icon") if x.get("icon") in ICONS else "sprout", "av-ic")}</div>'
+
+
+def post_card(x, lang, kind):
+    date_html = f'<time datetime="{e(x.get("date"))}">{fmt_date(x.get("date"), lang)}</time>' if x.get("date") else ""
+    return f'''<li class="ac"><a href="{url(kind, lang, x["slug"])}">
+  {post_visual(x, lang)}
+  <div class="ac-body">{date_html}<h3>{e(tx(x["title"], lang))}</h3><p>{e(tx(x.get("summary"), lang))}</p><span class="ac-more">{T["read_more"][lang]}</span></div>
+</a></li>'''
+
+
+def build_post_list(lang, kind):
+    items = ARTICLES if kind == "knowledge" else NEWS
+    title = T[kind][lang]
+    lead = T[f"{kind}_lead"][lang]
+    if items:
+        inner = f'<ul class="agrid">{"".join(post_card(x, lang, kind) for x in items)}</ul>'
+    else:
+        inner = f'<div class="empty">{icon("sprout", "empty-ic")}<p>{T["news_empty"][lang]}</p></div>'
+    body = f'''<section class="phead"><div class="wrap"><h1>{title}</h1><p class="lead">{lead}</p></div></section>
+<section class="sec"><div class="wrap">{inner}</div></section>
+{cta_band(lang)}'''
+    return page(lang, kind, title, lead, body, alts_for(kind))
+
+
+def build_post(lang, x, kind):
+    items = ARTICLES if kind == "knowledge" else NEWS
+    title = tx(x["title"], lang)
+    summary = tx(x.get("summary"), lang)
+    date_html = f'<time datetime="{e(x.get("date"))}">{fmt_date(x.get("date"), lang)}</time>' if x.get("date") else ""
+    rel = [PRODUCT_BY[s] for s in x.get("related", []) if s in PRODUCT_BY]
+    rel_html = (f'<section class="sec sec--alt"><div class="wrap"><h2 class="sec-title">{T["related_products"][lang]}</h2>'
+                f'<ul class="grid">{"".join(product_card(p, lang) for p in rel)}</ul></div></section>') if rel else ""
+    others = [o for o in items if o["slug"] != x["slug"]][:3]
+    more_html = (f'<section class="sec"><div class="wrap"><div class="sec-head"><h2 class="sec-title">{T["more_articles" if kind == "knowledge" else "all_news"][lang]}</h2>'
+                 f'<a class="more" href="{url(kind, lang)}">{T["all_articles" if kind == "knowledge" else "all_news"][lang]}</a></div>'
+                 f'<ul class="agrid">{"".join(post_card(o, lang, kind) for o in others)}</ul></div></section>') if others else ""
+    img = f'<div class="post-img">{img_tag(x["image"], title, "(max-width: 760px) 100vw, 760px", lazy=False)}</div>' if x.get("image") else ""
+    body = f'''<div class="wrap crumbs"><a href="{url(kind, lang)}">{T[kind][lang]}</a></div>
+<article class="sec post"><div class="wrap post-in">
+  <header class="post-head">{date_html}<h1>{e(title)}</h1><p class="lead">{e(summary)}</p></header>
+  {img}
+  <div class="prose post-body">{md(tx(x.get("body"), lang))}</div>
+  <div class="post-cta"><p>{T["cta_title"][lang]}</p>{contact_buttons(lang)}</div>
+</div></article>
+{rel_html}
+{more_html}'''
+    ld = {"@context": "https://schema.org", "@type": "Article" if kind == "knowledge" else "NewsArticle",
+          "headline": title[:110], "description": summary, "inLanguage": lang,
+          "datePublished": x.get("date") or None, "author": {"@type": "Organization", "name": "Agro Center MMC"},
+          "publisher": {"@type": "Organization", "name": "Agro Center MMC", "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo.png"}},
+          "mainEntityOfPage": SITE + url(kind, lang, x["slug"])}
+    if x.get("image"):
+        ld["image"] = SITE + x["image"]
+    ld = {k: v for k, v in ld.items() if v is not None}
+    return page(lang, kind, title, summary, body, alts_for(kind, x["slug"]),
+                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>',
+                og_image=x.get("image") or None, og_type="article")
+
+
+def build_faq(lang):
+    items = "".join(f'<details class="faq-item"><summary>{e(tx(q["q"], lang))}</summary><div class="faq-a">{md(tx(q.get("a"), lang))}</div></details>'
+                    for q in FAQ)
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": tx(q["q"], lang),
+                          "acceptedAnswer": {"@type": "Answer", "text": tx(q.get("a"), lang)}} for q in FAQ]}
+    body = f'''<section class="phead"><div class="wrap"><h1>{T["faq_title"][lang]}</h1><p class="lead">{T["faq_lead"][lang]}</p></div></section>
+<section class="sec"><div class="wrap faq">{items}</div></section>
+{cta_band(lang)}'''
+    return page(lang, "faq", T["faq_title"][lang], T["faq_lead"][lang], body, alts_for("faq"),
+                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if FAQ else "")
+
+
 def build_contact(lang):
     items = [f'<li>{icon("phone")}<div><h2>{T["phone"][lang]}</h2><a href="{TEL}">{e(fmt_phone(PHONE))}</a></div></li>',
              f'<li>{icon("chat")}<div><h2>WhatsApp</h2><a href="{wa_link(T["wa_hello"][lang])}">{e(fmt_phone(S.get("whatsapp") or PHONE))}</a></div></li>']
@@ -749,12 +905,20 @@ def main():
     shutil.copytree(ROOT / "assets", OUT / "assets")
     urls = []  # (link, son dəyişmə tarixi)
     src = {"home": ["content/home.json", "content/products"], "products": ["content/products", "content/categories.json"],
-           "about": ["content/about.json"], "contact": ["content/settings.json"], "privacy": ["build.py"]}
+           "about": ["content/about.json"], "contact": ["content/settings.json"], "privacy": ["build.py"],
+           "knowledge": ["content/articles"], "news": ["content/news"], "faq": ["content/faq.json"]}
     for lang in LANGS:
-        for key, fn in [("home", build_home), ("products", build_products), ("about", build_about), ("contact", build_contact), ("privacy", build_privacy)]:
+        for key, fn in [("home", build_home), ("products", build_products), ("about", build_about), ("contact", build_contact), ("privacy", build_privacy),
+                        ("knowledge", lambda l: build_post_list(l, "knowledge")), ("news", lambda l: build_post_list(l, "news")),
+                        ("faq", build_faq)]:
             u = url(key, lang)
             write(u, fn(lang))
             urls.append((u, git_date(*src[key])))
+        for kind, coll in (("knowledge", ARTICLES), ("news", NEWS)):
+            for x in coll:
+                u = url(kind, lang, x["slug"])
+                write(u, build_post(lang, x, kind))
+                urls.append((u, x.get("date") or git_date(str(x["_file"].relative_to(ROOT)))))
         for p in PRODUCTS:
             u = url("products", lang, p["slug"])
             write(u, build_product(lang, p))

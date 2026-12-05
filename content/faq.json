@@ -1,0 +1,112 @@
+{
+  "items": [
+    {
+      "q": {
+        "az": "Necə sifariş verə bilərəm?",
+        "en": "How can I place an order?",
+        "ru": "Как сделать заказ?"
+      },
+      "a": {
+        "az": "Bizə zəng edin və ya WhatsApp-a yazın: +994 55 572 58 85. Saytdakı Əlaqə səhifəsindəki forma da mesajınızı WhatsApp-da hazır yazır. E-poçt: info@agrocenter.az.",
+        "en": "Call us or message us on WhatsApp: +994 55 572 58 85. The form on the Contact page also prepares your message in WhatsApp. Email: info@agrocenter.az.",
+        "ru": "Позвоните нам или напишите в WhatsApp: +994 55 572 58 85. Форма на странице «Контакты» тоже подготовит сообщение в WhatsApp. E-mail: info@agrocenter.az."
+      }
+    },
+    {
+      "q": {
+        "az": "Niyə saytda qiymətlər göstərilmir?",
+        "en": "Why are prices not shown on the website?",
+        "ru": "Почему на сайте нет цен?"
+      },
+      "a": {
+        "az": "Qiymətlər mövsümə, miqdara və çatdırılma şərtlərinə görə dəyişir. Ən dəqiq və aktual qiyməti telefonla və ya WhatsApp-da öyrənə bilərsiniz.",
+        "en": "Prices depend on the season, quantity and delivery terms. Call us or message us on WhatsApp for an accurate, up-to-date price.",
+        "ru": "Цены зависят от сезона, объёма и условий доставки. Точную и актуальную цену уточняйте по телефону или в WhatsApp."
+      }
+    },
+    {
+      "q": {
+        "az": "Pərakəndə satış edirsinizmi?",
+        "en": "Do you sell retail?",
+        "ru": "Вы продаёте в розницу?"
+      },
+      "a": {
+        "az": "Bəli. Bir kisədən tutmuş böyük sifarişlərə qədər satış edirik.",
+        "en": "Yes. We sell anything from a single bag to large orders.",
+        "ru": "Да. Продаём от одного мешка до крупных заказов."
+      }
+    },
+    {
+      "q": {
+        "az": "Topdan satış şərtləri necədir?",
+        "en": "What are your wholesale terms?",
+        "ru": "Каковы условия оптовой продажи?"
+      },
+      "a": {
+        "az": "Fermer təsərrüfatlarına və şirkətlərə topdan satış edirik. Miqdar və şərtlər barədə bizə zəng edin, sizə uyğun təklif hazırlayaq.",
+        "en": "We sell wholesale to farms and companies. Call us about quantities and terms, and we’ll prepare an offer for you.",
+        "ru": "Мы продаём оптом фермерским хозяйствам и компаниям. Позвоните нам, чтобы обсудить объёмы и условия — подготовим предложение."
+      }
+    },
+    {
+      "q": {
+        "az": "Elektron qaimə verirsinizmi?",
+        "en": "Do you issue e-invoices?",
+        "ru": "Вы выдаёте электронную накладную?"
+      },
+      "a": {
+        "az": "Bəli. Şirkətlər üçün elektron qaimə ilə rəsmi sənədləşmə aparırıq.",
+        "en": "Yes. We provide official paperwork with e-invoices for companies.",
+        "ru": "Да. Для компаний оформляем официальные документы с электронной накладной."
+      }
+    },
+    {
+      "q": {
+        "az": "Çatdırılma varmı?",
+        "en": "Do you deliver?",
+        "ru": "Есть ли доставка?"
+      },
+      "a": {
+        "az": "Çatdırılma imkanları və şərtləri ünvana və sifarişin həcminə görə dəyişir. Ətraflı məlumat üçün bizə zəng edin.",
+        "en": "Delivery options and terms depend on the address and order size. Please call us for details.",
+        "ru": "Возможности и условия доставки зависят от адреса и объёма заказа. Подробности уточняйте по телефону."
+      }
+    },
+    {
+      "q": {
+        "az": "Ödənişi necə edə bilərəm?",
+        "en": "How can I pay?",
+        "ru": "Как можно оплатить?"
+      },
+      "a": {
+        "az": "Ödəniş üsulları barədə sifariş zamanı məlumat veririk. Sualınız varsa, bizə zəng edin.",
+        "en": "We explain the payment options when you place your order. If you have questions, give us a call.",
+        "ru": "О способах оплаты сообщаем при оформлении заказа. Если есть вопросы, позвоните нам."
+      }
+    },
+    {
+      "q": {
+        "az": "Hansı gübrə və ya dərmanın lazım olduğunu bilmirəm. Kömək edərsinizmi?",
+        "en": "I’m not sure which fertilizer or product I need. Can you help?",
+        "ru": "Не знаю, какое удобрение или препарат мне нужен. Поможете?"
+      },
+      "a": {
+        "az": "Əlbəttə. Bitkinizi, onun mərhələsini, sahənin ölçüsünü və müşahidə etdiyiniz problemi deyin, uyğun məhsulu birlikdə seçək. Saytdakı AI Aqronomdan da soruşa bilərsiniz.",
+        "en": "Of course. Tell us your crop, its growth stage, field size and the problem you see, and we’ll choose the right product together. You can also ask the AI Agronomist on the website.",
+        "ru": "Конечно. Расскажите о культуре, её фазе развития, площади и замеченной проблеме — подберём подходящий продукт вместе. Также можно спросить AI-агронома на сайте."
+      }
+    },
+    {
+      "q": {
+        "az": "Dərmanın dozasını haradan öyrənə bilərəm?",
+        "en": "Where can I find the dose for a product?",
+        "ru": "Где узнать дозировку препарата?"
+      },
+      "a": {
+        "az": "Doza, istifadə qaydası və gözləmə müddəti hər preparatın etiketində yazılıb. Etiketə əməl edin. Əlavə sualınız varsa, bizə zəng edin.",
+        "en": "The dose, directions for use and pre-harvest interval are printed on each product’s label. Follow the label, and call us if you have any questions.",
+        "ru": "Доза, способ применения и срок ожидания указаны на этикетке каждого препарата. Соблюдайте этикетку, а при вопросах звоните нам."
+      }
+    }
+  ]
+}

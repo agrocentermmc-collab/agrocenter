@@ -62,7 +62,7 @@
     var h = esc(text);
     h = h.replace(/\*\*([^*\n]+)\*\*/g, '$1');
     h = h.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)])/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
-    h = h.replace(/(^|[\s(])(\/(?:mehsullar|en\/products|ru\/produkty)\/[a-z0-9-]+\/?)/g, '$1<a href="$2">$2</a>');
+    h = h.replace(/(^|[\s(])(\/(?:mehsullar|en\/products|ru\/produkty|aqro-bilik|en\/knowledge|ru\/agro-znaniya)\/[a-z0-9-]+\/?)/g, '$1<a href="$2">$2</a>');
     h = h.replace(/^\s*[-•]\s+/gm, '• ');
     return h.replace(/\n/g, '<br>');
   }

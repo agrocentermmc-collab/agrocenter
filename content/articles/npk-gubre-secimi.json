@@ -1,0 +1,29 @@
+{
+  "slug": "npk-gubre-secimi",
+  "date": "2026-12-06",
+  "visible": true,
+  "order": 4,
+  "icon": "sack",
+  "image": "",
+  "title": {
+    "az": "N, P, K nədir və gübrəni necə seçməli?",
+    "en": "What are N, P and K, and how to choose a fertilizer?",
+    "ru": "Что такое N, P, K и как выбрать удобрение?"
+  },
+  "summary": {
+    "az": "Gübrə kisəsindəki 16-16-16 və ya 12-52-0 rəqəmləri nə deməkdir? Azot, fosfor və kaliumun rolu və düzgün seçim.",
+    "en": "What do numbers like 16-16-16 or 12-52-0 on a bag mean? The roles of nitrogen, phosphorus and potassium, and how to choose.",
+    "ru": "Что означают цифры 16-16-16 или 12-52-0 на мешке? Роль азота, фосфора и калия и правильный выбор удобрения."
+  },
+  "body": {
+    "az": "Gübrə kisəsindəki 16-16-16 və ya 12-52-0 kimi rəqəmlər tərkibdəki əsas qida elementlərini göstərir: azot (N), fosfor (P₂O₅) və kalium (K₂O). Hər birinin bitkidə öz rolu var.\n\n## Azot (N)\nYarpaq və gövdənin böyüməsi üçün lazımdır, fotosintezi sürətləndirir. Çatışmayanda aşağı yarpaqlar açıq-sarı rəngə çalır, bitki zəif böyüyür. Azotlu gübrələr: karbamid (46,3% N), ammonium nitrat (34,4% N).\n\n## Fosfor (P)\nKök sisteminin inkişafı, çiçəkləmə və meyvə əmələ gəlməsi üçün vacibdir. Çatışmayanda yarpaqlar tünd və ya bənövşəyi çalar alır, inkişaf ləngiyir. Fosforlu gübrə: ammofos (12% N, 52% P₂O₅).\n\n## Kalium (K)\nBitkinin quraqlığa, xəstəliklərə və soyuğa davamlılığını artırır, meyvə və kökümeyvələrin keyfiyyətini yaxşılaşdırır, gövdəni möhkəmləndirir. Çatışmayanda yarpaq kənarları saralıb quruyur.\n\n## Kompleks gübrələr\n**Nitroammofoska 16-16-16** hər üç elementi bərabər miqdarda verir və əkin öncəsi əsas gübrə kimi əlverişlidir. **Polysulphate** isə kalium ilə yanaşı kükürd, kalsium və maqnezium da verir.\n\n## Üzvi maddə\nMineral gübrələr bitkini qidalandırır, amma torpağın strukturunu yaxşılaşdırmır. **Leonardit LEOMIX** kimi üzvi torpaq düzəldiciləri torpağın su saxlamasını və mikrobioloji həyatını yaxşılaşdırır.\n\n## Necə seçməli?\n1. Mümkünsə torpaq analizi edin: torpaqda nəyin çatmadığını göstərir.\n2. Bitkinin ehtiyacını nəzərə alın: dənli bitkilər daha çox azot, kökümeyvəlilər və meyvələr daha çox kalium tələb edir.\n3. Vaxtı düzgün seçin: fosfor və kalium əsasən əkindən əvvəl, azot isə bölünmüş şəkildə vegetasiya dövründə verilir.\n\nSeçimdə çətinlik çəkirsinizsə, bizə yazın və ya AI Aqronomdan soruşun.",
+    "en": "Numbers like 16-16-16 or 12-52-0 on a fertilizer bag show the main nutrients it contains: nitrogen (N), phosphorus (P₂O₅) and potassium (K₂O). Each has its own role in the plant.\n\n## Nitrogen (N)\nNeeded for leaf and stem growth; it speeds up photosynthesis. When it is short, lower leaves turn pale yellow and growth is weak. Nitrogen fertilizers: urea (46.3% N), ammonium nitrate (34.4% N).\n\n## Phosphorus (P)\nImportant for root development, flowering and fruit set. When it is short, leaves turn dark or purplish and growth slows. Phosphorus fertilizer: ammophos (12% N, 52% P₂O₅).\n\n## Potassium (K)\nImproves resistance to drought, disease and cold, raises the quality of fruit and root crops and strengthens stems. When it is short, leaf edges yellow and scorch.\n\n## Complex fertilizers\n**Nitroammophoska 16-16-16** supplies all three nutrients in equal amounts and works well as a pre-sowing base fertilizer. **Polysulphate** supplies sulphur, calcium and magnesium as well as potassium.\n\n## Organic matter\nMineral fertilizers feed the plant but don’t improve soil structure. Organic soil conditioners such as **Leonardite LEOMIX** improve water retention and soil life.\n\n## How to choose\n1. If possible, test your soil: it shows what is missing.\n2. Consider the crop’s needs: cereals need more nitrogen, root crops and fruit need more potassium.\n3. Time it right: phosphorus and potassium mostly before sowing, nitrogen in split doses during the season.\n\nNot sure what to choose? Message us or ask the AI Agronomist.",
+    "ru": "Цифры вроде 16-16-16 или 12-52-0 на мешке удобрения показывают содержание основных элементов питания: азота (N), фосфора (P₂O₅) и калия (K₂O). У каждого своя роль.\n\n## Азот (N)\nНужен для роста листьев и стеблей, ускоряет фотосинтез. При нехватке нижние листья светлеют и желтеют, растение растёт слабо. Азотные удобрения: карбамид (46,3% N), аммиачная селитра (34,4% N).\n\n## Фосфор (P)\nВажен для развития корней, цветения и завязывания плодов. При нехватке листья приобретают тёмный или фиолетовый оттенок, рост замедляется. Фосфорное удобрение: аммофос (12% N, 52% P₂O₅).\n\n## Калий (K)\nПовышает устойчивость к засухе, болезням и холоду, улучшает качество плодов и корнеплодов, укрепляет стебли. При нехватке края листьев желтеют и засыхают.\n\n## Комплексные удобрения\n**Нитроаммофоска 16-16-16** даёт все три элемента в равных долях и удобна как основное удобрение перед посевом. **Polysulphate** кроме калия содержит серу, кальций и магний.\n\n## Органическое вещество\nМинеральные удобрения питают растение, но не улучшают структуру почвы. Органические почвоулучшители, такие как **Леонардит LEOMIX**, улучшают водоудерживающую способность и микробиологическую жизнь почвы.\n\n## Как выбрать?\n1. По возможности сделайте анализ почвы: он покажет, чего не хватает.\n2. Учитывайте потребности культуры: зерновым нужно больше азота, корнеплодам и плодовым — больше калия.\n3. Выбирайте правильное время: фосфор и калий в основном до посева, азот — дробно в период вегетации.\n\nСомневаетесь в выборе? Напишите нам или спросите AI-агронома."
+  },
+  "related": [
+    "nitroammofoska-16-16-16",
+    "ammofos-12-52",
+    "polysulphate",
+    "leonardit-leomix"
+  ]
+}
