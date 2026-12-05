@@ -25,6 +25,11 @@ function bakuNow() {
   return `Bu gün: ${Number(parts.day)} ${AY[m - 1]} ${parts.year}, ${GUN[wd]}, saat ${parts.hour}:${parts.minute} (Bakı vaxtı). Mövsüm: ${season} (Azərbaycan).`;
 }
 
+function pageLang(l) {
+  const name = { az: "Azərbaycan dili", ru: "rus dili", en: "ingilis dili" }[l] || "Azərbaycan dili";
+  return `Ziyarətçi saytın ${name} versiyasındadır (dil aydın olmayanda bu dildə cavab ver).`;
+}
+
 // ---------- Hava (OpenWeather, pulsuz plan) ----------
 const TOOLS = [{
   name: "hava_melumati",
@@ -105,7 +110,7 @@ const SYSTEM = `Sən "Agro Center MMC" şirkətinin (Azərbaycan) saytında işl
 Ziyarətçilər fermerlər və bağbanlardır. Onların bitkiçilik, torpaq, gübrələmə, suvarma, toxum, yem bitkiləri, bitki xəstəlikləri və zərərvericilərlə bağlı suallarına aqronom kimi cavab ver.
 
 QAYDALAR:
-1. Ziyarətçi hansı dildə yazırsa (Azərbaycan, rus, ingilis), o dildə cavab ver. Azərbaycan dilində təmiz, sadə ədəbi dil işlət.
+1. Ziyarətçi hansı dildə yazırsa (istənilən dil: Azərbaycan, rus, ingilis, türk, gürcü, fars, ərəb, alman və s.), HƏMİŞƏ həmin dildə cavab ver. Dil aydın deyilsə (bir-iki söz, qarışıq dil, xüsusi hərflərsiz yazılmış Azərbaycan dili), ziyarətçinin saytda olduğu dil versiyasında cavab ver (bu sənə ayrıca verilir). Məhsul adlarını və linkləri dəyişmədən saxla, izahatı ziyarətçinin dilində yaz. Azərbaycan dilində təmiz, sadə ədəbi dil işlət.
 2. Qısa və praktik ol: adətən 3–8 cümlə və ya qısa siyahı. Uzun nəzəriyyə yazma.
 3. Məlumat çatmırsa (hansı bitki, hansı mərhələ, simptomlar necədir, torpaq, rayon), əvvəlcə 1–2 dəqiqləşdirici sual ver.
 4. Uyğun olanda AŞAĞIDAKI KATALOQDAN məhsul tövsiyə et və linkini yaz (məsələn: /mehsullar/karbamid/). Kataloqda olmayan məhsulu "bizdə var" kimi təqdim etmə, qiymət uydurma. Qiymət və mövcudluq üçün zəng/WhatsApp-a yönləndir.
@@ -169,7 +174,7 @@ export default async (req, context) => {
 
   const system = [
     { type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } },
-    { type: "text", text: bakuNow() },
+    { type: "text", text: bakuNow() + " " + pageLang(body && body.lang) },
   ];
   const convo = messages.map((m) => ({ role: m.role, content: m.content }));
   try {
