@@ -357,7 +357,9 @@ def load_dir(name):
 
 ARTICLES = sorted(load_dir("articles"), key=lambda a: (a.get("order", 99), a.get("date", "")))
 NEWS = sorted(load_dir("news"), key=lambda n: n.get("date", ""), reverse=True)
-FAQ = [q for q in (load("faq.json").get("items", []) if (CONTENT / "faq.json").is_file() else []) if tx(q.get("q"), "az")]
+FAQ_DATA = load("faq.json") if (CONTENT / "faq.json").is_file() else {}
+FAQ = [q for q in FAQ_DATA.get("items", []) if tx(q.get("q"), "az")]
+FAQ_OUTRO = FAQ_DATA.get("outro") or {}
 PRODUCT_BY = {p["slug"]: p for p in PRODUCTS}
 
 SITE = (S.get("site_url") or "https://agrocenter.az").rstrip("/")
@@ -562,10 +564,12 @@ def product_card(p, lang):
 </li>'''
 
 
-def cta_band(lang):
+def cta_band(lang, title=None, text=None):
+    title = title or T["cta_title"][lang]
+    paras = "".join(f"<p>{e(x.strip())}</p>" for x in (text or T["cta_text"][lang]).split("\n\n") if x.strip())
     return f'''<section class="band">
   <div class="wrap band-in">
-    <div><h2>{T["cta_title"][lang]}</h2><p>{T["cta_text"][lang]}</p></div>
+    <div><h2>{e(title)}</h2>{paras}</div>
     {contact_buttons(lang)}
   </div>
 </section>'''
@@ -854,7 +858,7 @@ def build_faq(lang):
                           "acceptedAnswer": {"@type": "Answer", "text": tx(q.get("a"), lang)}} for q in FAQ]}
     body = f'''<section class="phead"><div class="wrap"><h1>{T["faq_title"][lang]}</h1><p class="lead">{T["faq_lead"][lang]}</p></div></section>
 <section class="sec"><div class="wrap faq">{items}</div></section>
-{cta_band(lang)}'''
+{cta_band(lang, tx(FAQ_OUTRO.get("title"), lang) or None, tx(FAQ_OUTRO.get("text"), lang) or None)}'''
     return page(lang, "faq", T["faq_title"][lang], T["faq_lead"][lang], body, alts_for("faq"),
                 f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if FAQ else "")
 

@@ -222,6 +222,24 @@ content:
               - { name: az, label: Azərbaycanca, type: text }
               - { name: en, label: English, type: text }
               - { name: ru, label: Русский, type: text }
+      - name: outro
+        label: Bölmənin sonundakı mətn
+        type: object
+        fields:
+          - name: title
+            label: Başlıq
+            type: object
+            fields:
+              - { name: az, label: Azərbaycanca, type: string }
+              - { name: en, label: English, type: string }
+              - { name: ru, label: Русский, type: string }
+          - name: text
+            label: Mətn (abzaslar arasında boş sətir)
+            type: object
+            fields:
+              - { name: az, label: Azərbaycanca, type: text }
+              - { name: en, label: English, type: text }
+              - { name: ru, label: Русский, type: text }
 
   - name: settings
     label: Əlaqə məlumatları

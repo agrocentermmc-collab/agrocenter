@@ -2,14 +2,122 @@
   "items": [
     {
       "q": {
-        "az": "Necə sifariş verə bilərəm?",
-        "en": "How can I place an order?",
-        "ru": "Как сделать заказ?"
+        "az": "Bitkilər üçün düzgün gübrəni necə seçmək olar?",
+        "en": "How do I choose the right fertilizer for my plants?",
+        "ru": "Как правильно выбрать удобрение для растений?"
       },
       "a": {
-        "az": "Bizə zəng edin və ya WhatsApp-a yazın: +994 55 572 58 85. Saytdakı Əlaqə səhifəsindəki forma da mesajınızı WhatsApp-da hazır yazır. E-poçt: info@agrocenter.az.",
-        "en": "Call us or message us on WhatsApp: +994 55 572 58 85. The form on the Contact page also prepares your message in WhatsApp. Email: info@agrocenter.az.",
-        "ru": "Позвоните нам или напишите в WhatsApp: +994 55 572 58 85. Форма на странице «Контакты» тоже подготовит сообщение в WhatsApp. E-mail: info@agrocenter.az."
+        "az": "Gübrə seçimi bitkinin növündən, torpağın tərkibindən, inkişaf mərhələsindən və qida maddələrinə olan tələbatından asılıdır. Ən düzgün seçim üçün torpaq analizi aparılması və aqronom məsləhətindən istifadə edilməsi tövsiyə olunur.",
+        "en": "The right fertilizer depends on the crop, the soil composition, the growth stage and the plant's nutrient needs. For the best choice, we recommend a soil analysis and advice from an agronomist.",
+        "ru": "Выбор удобрения зависит от вида растения, состава почвы, фазы развития и потребности в питательных веществах. Для правильного выбора рекомендуется провести анализ почвы и проконсультироваться с агрономом."
+      }
+    },
+    {
+      "q": {
+        "az": "Əkin zamanı toxum seçərkən nələrə diqqət etmək lazımdır?",
+        "en": "What should I look for when choosing seed for sowing?",
+        "ru": "На что обращать внимание при выборе семян для посева?"
+      },
+      "a": {
+        "az": "Toxum seçərkən sortun məhsuldarlığına, iqlim şəraitinə uyğunluğuna, xəstəliklərə davamlılığına, cücərmə faizinə və sertifikatına diqqət yetirilməlidir.",
+        "en": "Look at the variety's yield, how well it suits the climate, its disease resistance, its germination rate and whether it is certified.",
+        "ru": "При выборе семян следует учитывать урожайность сорта, соответствие климатическим условиям, устойчивость к болезням, всхожесть и наличие сертификата."
+      }
+    },
+    {
+      "q": {
+        "az": "Gübrələri ilin hansı fəslində istifadə etmək daha məqsədəuyğundur?",
+        "en": "What time of year is best for applying fertilizer?",
+        "ru": "В какое время года лучше вносить удобрения?"
+      },
+      "a": {
+        "az": "Gübrələmə bitkinin növünə və inkişaf mərhələsinə uyğun aparılmalıdır. Əsas gübrələmə əkinqabağı, vegetasiya dövründə əlavə qidalanma isə bitkinin ehtiyacına əsasən həyata keçirilir.",
+        "en": "Fertilization should match the crop and its growth stage. The main application is done before sowing, and additional feeding during the growing season is based on the plant's needs.",
+        "ru": "Удобрения вносят с учётом вида растения и фазы его развития. Основное удобрение вносится перед посевом, а подкормки в период вегетации — по потребности растения."
+      }
+    },
+    {
+      "q": {
+        "az": "Bitkilərdə yarpaqların saralmasının səbəbi nədir?",
+        "en": "Why do plant leaves turn yellow?",
+        "ru": "Почему у растений желтеют листья?"
+      },
+      "a": {
+        "az": "Yarpaqların saralması azot, dəmir və digər qida elementlərinin çatışmazlığı, həddindən artıq suvarma, kök sisteminin zədələnməsi və xəstəliklər nəticəsində yarana bilər. Səbəb müəyyən edildikdən sonra uyğun tədbir görülməlidir.",
+        "en": "Yellowing leaves can be caused by a lack of nitrogen, iron or other nutrients, overwatering, root damage or disease. Once the cause is identified, the right measures should be taken.",
+        "ru": "Пожелтение листьев может быть вызвано недостатком азота, железа и других элементов питания, избыточным поливом, повреждением корневой системы и болезнями. После выявления причины нужно принять соответствующие меры."
+      }
+    },
+    {
+      "q": {
+        "az": "Bitkiləri xəstəlik və zərərvericilərdən necə qorumaq olar?",
+        "en": "How can I protect plants from diseases and pests?",
+        "ru": "Как защитить растения от болезней и вредителей?"
+      },
+      "a": {
+        "az": "Mütəmadi sahə müşahidəsi, sağlam toxumdan istifadə, aqrotexniki tədbirlərin düzgün aparılması və zərurət olduqda müvafiq bitki mühafizə vasitələrinin tətbiqi vacibdir. Preparat seçimi və dozası etiket təlimatına uyğun olmalıdır.",
+        "en": "Regular field monitoring, healthy seed, correct agronomic practices and, when needed, the right crop protection products are key. Product choice and dose should follow the label instructions.",
+        "ru": "Важны регулярный осмотр поля, здоровые семена, правильная агротехника и при необходимости применение подходящих средств защиты растений. Выбор препарата и дозировка должны соответствовать инструкции на этикетке."
+      }
+    },
+    {
+      "q": {
+        "az": "Yarpaqdan gübrələmə nədir və hansı üstünlükləri var?",
+        "en": "What is foliar feeding and what are its benefits?",
+        "ru": "Что такое внекорневая подкормка и в чём её преимущества?"
+      },
+      "a": {
+        "az": "Yarpaqdan gübrələmə bitkilərin qida elementlərini yarpaq səthi vasitəsilə qəbul etməsidir. Xüsusilə mikroelement çatışmazlığının aradan qaldırılmasında və bitkinin qidalanmasının dəstəklənməsində faydalı ola bilər.",
+        "en": "Foliar feeding means plants take up nutrients through the leaf surface. It is especially useful for correcting micronutrient deficiencies and supporting plant nutrition.",
+        "ru": "Внекорневая подкормка — это поглощение растением элементов питания через поверхность листьев. Она особенно полезна для устранения дефицита микроэлементов и поддержки питания растения."
+      }
+    },
+    {
+      "q": {
+        "az": "Damcı suvarma ilə gübrələmə aparmaq mümkündürmü?",
+        "en": "Can I fertilize through drip irrigation?",
+        "ru": "Можно ли вносить удобрения через капельное орошение?"
+      },
+      "a": {
+        "az": "Bəli. Fertiqasiya adlanan bu üsulda suda həll olan uyğun gübrələr suvarma sistemi vasitəsilə bitkilərə verilir. Bu üsul qida maddələrinin daha məqsədyönlü çatdırılmasına və suvarmanın səmərəliliyinin artırılmasına kömək edir.",
+        "en": "Yes. In this method, called fertigation, suitable water-soluble fertilizers are delivered to plants through the irrigation system. It helps deliver nutrients more precisely and makes irrigation more efficient.",
+        "ru": "Да. При этом методе, который называется фертигацией, подходящие водорастворимые удобрения подаются растениям через оросительную систему. Это помогает точнее доставлять питательные вещества и повышает эффективность полива."
+      }
+    },
+    {
+      "q": {
+        "az": "Yonca əkini üçün hansı toxum seçilməlidir?",
+        "en": "Which seed should I choose for alfalfa?",
+        "ru": "Какие семена выбрать для посева люцерны?"
+      },
+      "a": {
+        "az": "Yonca toxumu seçərkən bölgənin iqlim şəraiti, torpağın xüsusiyyətləri, suvarma imkanları, sortun quraqlığa və xəstəliklərə davamlılığı nəzərə alınmalıdır. Keyfiyyətli və sertifikatlı toxum seçimi məhsuldarlığa müsbət təsir göstərir.",
+        "en": "When choosing alfalfa seed, consider the local climate, soil characteristics, irrigation options, and the variety's drought and disease resistance. Quality certified seed has a positive effect on yield.",
+        "ru": "При выборе семян люцерны учитывайте климат региона, особенности почвы, возможности полива, засухо- и болезнеустойчивость сорта. Качественные сертифицированные семена положительно влияют на урожайность."
+      }
+    },
+    {
+      "q": {
+        "az": "Leonardit bitkilərə hansı faydaları verir?",
+        "en": "What are the benefits of leonardite for plants?",
+        "ru": "Какую пользу приносит растениям леонардит?"
+      },
+      "a": {
+        "az": "Leonardit tərkibindəki humin və fulvo turşuları ilə torpağın strukturunun yaxşılaşdırılmasına, qida elementlərinin mənimsənilməsinə və torpağın münbitliyinin artırılmasına kömək edə bilər. İstifadə norması məhsulun tərkibinə və torpağın vəziyyətinə uyğun müəyyən edilməlidir.",
+        "en": "Thanks to its humic and fulvic acids, leonardite can help improve soil structure, nutrient uptake and soil fertility. The application rate should be set according to the product's composition and the soil's condition.",
+        "ru": "Благодаря гуминовым и фульвокислотам леонардит может улучшать структуру почвы, усвоение элементов питания и плодородие почвы. Норму внесения следует определять с учётом состава продукта и состояния почвы."
+      }
+    },
+    {
+      "q": {
+        "az": "Agro Center məhsullarını necə sifariş etmək olar?",
+        "en": "How can I order Agro Center products?",
+        "ru": "Как заказать продукцию Agro Center?"
+      },
+      "a": {
+        "az": "Agro Center-in məhsulları ilə tanış olmaq və sifariş vermək üçün saytımızın məhsullar bölməsinə baxa və ya əlaqə vasitələri üzərindən satış nümayəndələrimizlə əlaqə saxlaya bilərsiniz. Mütəxəssislərimiz məhsul seçimi ilə bağlı sizə kömək edəcəklər.",
+        "en": "To browse and order Agro Center products, visit the products section of our website or contact our sales representatives through our contact details. Our specialists will help you choose the right product.",
+        "ru": "Чтобы ознакомиться с продукцией Agro Center и сделать заказ, посетите раздел продукции на нашем сайте или свяжитесь с нашими торговыми представителями. Наши специалисты помогут с выбором продукта."
       }
     },
     {
@@ -50,18 +158,6 @@
     },
     {
       "q": {
-        "az": "Elektron qaimə verirsinizmi?",
-        "en": "Do you issue e-invoices?",
-        "ru": "Вы выдаёте электронную накладную?"
-      },
-      "a": {
-        "az": "Bəli. Şirkətlər üçün elektron qaimə ilə rəsmi sənədləşmə aparırıq.",
-        "en": "Yes. We provide official paperwork with e-invoices for companies.",
-        "ru": "Да. Для компаний оформляем официальные документы с электронной накладной."
-      }
-    },
-    {
-      "q": {
         "az": "Çatdırılma varmı?",
         "en": "Do you deliver?",
         "ru": "Есть ли доставка?"
@@ -83,30 +179,18 @@
         "en": "We explain the payment options when you place your order. If you have questions, give us a call.",
         "ru": "О способах оплаты сообщаем при оформлении заказа. Если есть вопросы, позвоните нам."
       }
-    },
-    {
-      "q": {
-        "az": "Hansı gübrə və ya dərmanın lazım olduğunu bilmirəm. Kömək edərsinizmi?",
-        "en": "I’m not sure which fertilizer or product I need. Can you help?",
-        "ru": "Не знаю, какое удобрение или препарат мне нужен. Поможете?"
-      },
-      "a": {
-        "az": "Əlbəttə. Bitkinizi, onun mərhələsini, sahənin ölçüsünü və müşahidə etdiyiniz problemi deyin, uyğun məhsulu birlikdə seçək. Saytdakı AI Aqronomdan da soruşa bilərsiniz.",
-        "en": "Of course. Tell us your crop, its growth stage, field size and the problem you see, and we’ll choose the right product together. You can also ask the AI Agronomist on the website.",
-        "ru": "Конечно. Расскажите о культуре, её фазе развития, площади и замеченной проблеме — подберём подходящий продукт вместе. Также можно спросить AI-агронома на сайте."
-      }
-    },
-    {
-      "q": {
-        "az": "Dərmanın dozasını haradan öyrənə bilərəm?",
-        "en": "Where can I find the dose for a product?",
-        "ru": "Где узнать дозировку препарата?"
-      },
-      "a": {
-        "az": "Doza, istifadə qaydası və gözləmə müddəti hər preparatın etiketində yazılıb. Etiketə əməl edin. Əlavə sualınız varsa, bizə zəng edin.",
-        "en": "The dose, directions for use and pre-harvest interval are printed on each product’s label. Follow the label, and call us if you have any questions.",
-        "ru": "Доза, способ применения и срок ожидания указаны на этикетке каждого препарата. Соблюдайте этикетку, а при вопросах звоните нам."
-      }
     }
-  ]
+  ],
+  "outro": {
+    "title": {
+      "az": "Sualınıza cavab tapa bilmədiniz?",
+      "en": "Didn't find an answer to your question?",
+      "ru": "Не нашли ответ на свой вопрос?"
+    },
+    "text": {
+      "az": "Agro Center mütəxəssisləri kənd təsərrüfatı məhsullarının seçimi və istifadəsi ilə bağlı suallarınızı cavablandırmağa hazırdır.\n\nBizimlə əlaqə saxlayın və düzgün məhsul seçiminə birlikdə qərar verək.",
+      "en": "Agro Center specialists are ready to answer your questions about choosing and using agricultural products.\n\nContact us and let's choose the right product together.",
+      "ru": "Специалисты Agro Center готовы ответить на ваши вопросы о выборе и применении сельскохозяйственной продукции.\n\nСвяжитесь с нами, и вместе мы подберём подходящий продукт."
+    }
+  }
 }
