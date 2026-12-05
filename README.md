@@ -38,5 +38,6 @@ Domenin DNS-i Netlify-dadır (ad serverləri `dns1–dns4.p09.nsone.net`). onlin
 ## AI Aqronom (saytdakı çat)
 
 - Çatın server hissəsi: `netlify/functions/aqronom.mjs` (model: Claude Haiku 5.5). Məhsul kataloqu `build.py` tərəfindən hər build-də `netlify/functions/aqronom-catalog.mjs` faylına yazılır, yəni yeni məhsul əlavə edəndə AI onu avtomatik bilir.
-- API açarı kodda yoxdur: Netlify → Project configuration → Environment variables → `ANTHROPIC_API_KEY`.
+- API açarları kodda yoxdur: Netlify → Project configuration → Environment variables → `ANTHROPIC_API_KEY` (Claude) və `OPENWEATHER_API_KEY` (hava, OpenWeather pulsuz plan). Açarı dəyişəndən sonra saytı yenidən yayımlamaq lazımdır.
+- AI hər sualda Bakı vaxtı ilə bugünkü tarixi və mövsümü bilir; yer məlum olanda OpenWeather-dən indiki hava və 5 günlük proqnozu özü sorğulayır.
 - Xərc nəzarəti: console.anthropic.com-da aylıq xərc limiti qoyun. Saytda bir IP-dən saatda 20 sual limiti var.
