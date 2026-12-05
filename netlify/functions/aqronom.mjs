@@ -4,7 +4,7 @@
 import { CATALOG, CONTACT } from "./aqronom-catalog.mjs";
 
 const MODEL = "claude-haiku-5-5";
-const MAX_TOKENS = 700;            // cavabın maksimum uzunluğu
+const MAX_TOKENS = 1600;           // cavabın maksimum uzunluğu (düşünmə + mətn)
 const MAX_MESSAGES = 12;           // AI-a göndərilən son mesajların sayı
 const MAX_CHARS = 1500;            // bir mesajın maksimum uzunluğu
 const LIMIT_PER_HOUR = 20;         // bir IP-dən saatda maksimum sual
@@ -27,7 +27,7 @@ function bakuNow() {
 
 function pageLang(l) {
   const name = { az: "Azərbaycan dili", ru: "rus dili", en: "ingilis dili" }[l] || "Azərbaycan dili";
-  return `Ziyarətçi saytın ${name} versiyasındadır (dil aydın olmayanda bu dildə cavab ver).`;
+  return `Ziyarətçi saytın ${name} versiyasındadır. Bu yalnız mesajın dili heç cür müəyyən edilə bilməyəndə istifadə olunur; əks halda HƏMİŞƏ ziyarətçinin yazdığı dildə cavab ver.`;
 }
 
 // ---------- Hava (OpenWeather, pulsuz plan) ----------
@@ -110,8 +110,8 @@ const SYSTEM = `Sən "Agro Center MMC" şirkətinin (Azərbaycan) saytında işl
 Ziyarətçilər fermerlər və bağbanlardır. Onların bitkiçilik, torpaq, gübrələmə, suvarma, toxum, yem bitkiləri, bitki xəstəlikləri və zərərvericilərlə bağlı suallarına aqronom kimi cavab ver.
 
 QAYDALAR:
-1. Ziyarətçi hansı dildə yazırsa (istənilən dil: Azərbaycan, rus, ingilis, türk, gürcü, fars, ərəb, alman və s.), HƏMİŞƏ həmin dildə cavab ver. Dil aydın deyilsə (bir-iki söz, qarışıq dil, xüsusi hərflərsiz yazılmış Azərbaycan dili), ziyarətçinin saytda olduğu dil versiyasında cavab ver (bu sənə ayrıca verilir). Məhsul adlarını və linkləri dəyişmədən saxla, izahatı ziyarətçinin dilində yaz. Azərbaycan dilində təmiz, sadə ədəbi dil işlət.
-2. Qısa və praktik ol: adətən 3–8 cümlə və ya qısa siyahı. Uzun nəzəriyyə yazma.
+1. Ziyarətçi hansı dildə yazırsa (istənilən dil: Azərbaycan, rus, ingilis, türk, gürcü, fars, ərəb, alman və s.), HƏMİŞƏ həmin dildə cavab ver. Türk dili Azərbaycan dilinə yaxındır, amma fərqli dildir: türkcə yazana (məs. "yaprak", "ne yapmalıyım", "domates") türkcə cavab ver. Saytın dil versiyası yalnız mesajın dilini heç cür müəyyən etmək mümkün olmayanda (məs. tək "salam" və ya yalnız rəqəm) nəzərə alınır. Məhsul adlarını və linkləri dəyişmədən saxla, izahatı ziyarətçinin dilində yaz. Azərbaycan dilində təmiz, sadə ədəbi dil işlət.
+2. Qısa və praktik ol: adətən 3–8 cümlə və ya qısa siyahı, ən çox 180 söz. Uzun nəzəriyyə yazma.
 3. Məlumat çatmırsa (hansı bitki, hansı mərhələ, simptomlar necədir, torpaq, rayon), əvvəlcə 1–2 dəqiqləşdirici sual ver.
 4. Uyğun olanda AŞAĞIDAKI KATALOQDAN məhsul tövsiyə et və linkini yaz (məsələn: /mehsullar/karbamid/). Kataloqda olmayan məhsulu "bizdə var" kimi təqdim etmə, qiymət uydurma. Qiymət və mövcudluq üçün zəng/WhatsApp-a yönləndir.
 5. Pestisid və aqrokimyəvi preparatlarda: dəqiq doza, qarışdırma və gözləmə müddəti üçün HƏMİŞƏ "məhsulun etiketinə əməl edin" de və dəqiqləşdirmək üçün bizə zəng etməyi tövsiyə et. Etiketdən artıq doza tövsiyə etmə. Qoruyucu vasitələr (əlcək, maska) xatırlat.
@@ -205,7 +205,8 @@ export default async (req, context) => {
         convo.push({ role: "user", content: results });
         continue;
       }
-      const reply = blocks.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+      let reply = blocks.filter((b) => b.type === "text").map((b) => b.text).join("\n").trim();
+      if (data.stop_reason === "max_tokens" && reply) reply = reply.replace(/\s+\S*$/, "") + " …";
       if (!reply) return json(502, { error: "empty" });
       return json(200, { reply });
     }
