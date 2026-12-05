@@ -1,3 +1,15 @@
+// Giriş salamlaması: toxunanda və ya düymə basanda dərhal keçir, sonra DOM-dan silinir
+(function () {
+  var el = document.querySelector('.splash');
+  if (!el) return;
+  if (!document.documentElement.classList.contains('splash-on')) { el.remove(); return; }
+  function done() { el.remove(); document.documentElement.classList.remove('splash-on', 'splash-hide'); }
+  function skip() { document.documentElement.classList.add('splash-hide'); setTimeout(done, 320); }
+  el.addEventListener('click', skip);
+  document.addEventListener('keydown', function k() { skip(); document.removeEventListener('keydown', k); });
+  setTimeout(done, 2700);
+})();
+
 // Mobil menyu
 (function () {
   var btn = document.querySelector('.menu-btn');

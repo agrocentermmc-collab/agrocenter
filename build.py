@@ -93,6 +93,7 @@ T = {
         "ru": "О ценах и наличии узнавайте по телефону или в WhatsApp.",
     },
     "skip": {"az": "Məzmuna keç", "en": "Skip to content", "ru": "К содержимому"},
+    "welcome": {"az": "Saytımıza xoş gəldiniz", "en": "Welcome to our website", "ru": "Добро пожаловать на наш сайт"},
     "ai_btn": {"az": "AI Aqronom", "en": "AI Agronomist", "ru": "AI Агроном"},
     "ai_title": {"az": "AI Aqronom", "en": "AI Agronomist", "ru": "AI Агроном"},
     "ai_sub": {"az": "Bitki, torpaq və gübrə sualları", "en": "Questions about crops, soil and fertilizers", "ru": "Вопросы о растениях, почве и удобрениях"},
@@ -436,11 +437,13 @@ def page(lang, active, title, desc, body, alts, extra_head="", og_image=None, og
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{{if(!sessionStorage.getItem("ac-splash")&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)){{document.documentElement.classList.add("splash-on");sessionStorage.setItem("ac-splash","1")}}}}catch(e){{}}</script>
 <link rel="stylesheet" href="{asset("/assets/style.css")}">
 <script type="application/ld+json">{org_jsonld()}</script>
 {extra_head}
 </head>
 <body>
+<div class="splash" aria-hidden="true"><div class="splash-card"><img src="{asset("/assets/img/logo.png")}" alt="" width="200" height="200"><p>{T["welcome"][lang]}</p></div></div>
 {header(lang, active, alts)}
 <main id="main">
 {body}
