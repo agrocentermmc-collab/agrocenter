@@ -773,9 +773,19 @@ def build_privacy(lang):
     return page(lang, "privacy", T["privacy_title"][lang], PRIVACY[lang][0][1], body, alts_for("privacy"))
 
 
+def post_image(x, lang):
+    """Xəbər/məqalə şəkli; dil versiyası varsa (ad-en.jpg, ad-ru.jpg) onu götürür."""
+    path = x.get("image")
+    if not path or lang == "az":
+        return path
+    stem, dot, ext = path.rpartition(".")
+    alt = stem + "-" + lang + dot + ext
+    return alt if (ROOT / alt.lstrip("/")).is_file() else path
+
+
 def post_visual(x, lang, cls="av"):
     if x.get("image"):
-        return f'<div class="{cls}">{img_tag(x["image"], tx(x["title"], lang), "(max-width: 640px) 100vw, 380px", lazy=cls == "av")}</div>'
+        return f'<div class="{cls}">{img_tag(post_image(x, lang), tx(x["title"], lang), "(max-width: 640px) 100vw, 380px", lazy=cls == "av")}</div>'
     return f'<div class="{cls} {cls}--empty">{icon(x.get("icon") if x.get("icon") in ICONS else "sprout", "av-ic")}</div>'
 
 
@@ -813,7 +823,7 @@ def build_post(lang, x, kind):
     more_html = (f'<section class="sec"><div class="wrap"><div class="sec-head"><h2 class="sec-title">{T["more_articles" if kind == "knowledge" else "all_news"][lang]}</h2>'
                  f'<a class="more" href="{url(kind, lang)}">{T["all_articles" if kind == "knowledge" else "all_news"][lang]}</a></div>'
                  f'<ul class="agrid">{"".join(post_card(o, lang, kind) for o in others)}</ul></div></section>') if others else ""
-    img = f'<div class="post-img">{img_tag(x["image"], title, "(max-width: 760px) 100vw, 760px", lazy=False)}</div>' if x.get("image") else ""
+    img = f'<div class="post-img">{img_tag(post_image(x, lang), title, "(max-width: 760px) 100vw, 760px", lazy=False)}</div>' if x.get("image") else ""
     body = f'''<div class="wrap crumbs"><a href="{url(kind, lang)}">{T[kind][lang]}</a></div>
 <article class="sec post"><div class="wrap post-in">
   <header class="post-head">{date_html}<h1>{e(title)}</h1><p class="lead">{e(summary)}</p></header>
@@ -829,11 +839,11 @@ def build_post(lang, x, kind):
           "publisher": {"@type": "Organization", "name": "Agro Center MMC", "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo.png"}},
           "mainEntityOfPage": SITE + url(kind, lang, x["slug"])}
     if x.get("image"):
-        ld["image"] = SITE + x["image"]
+        ld["image"] = SITE + post_image(x, lang)
     ld = {k: v for k, v in ld.items() if v is not None}
     return page(lang, kind, title, summary, body, alts_for(kind, x["slug"]),
                 f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>',
-                og_image=x.get("image") or None, og_type="article")
+                og_image=post_image(x, lang) or None, og_type="article")
 
 
 def build_faq(lang):
